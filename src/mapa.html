@@ -66,7 +66,7 @@
     @let margen = nodo.rotulos.length * 3.25 + 1;
     <g role="button" tabindex="0" class="nodo-lamina punto-mapa"
       [attr.aria-label]="locale().atlas.entidades[nodo.entidad].nombre"
-      [class.activo]="nodoActivo(nodo)" [class.origen]="origenes().has(nodo.entidad)"
+      [class.activo]="nodoActivo(nodo) || intermedios().has(nodo.entidad)" [class.origen]="origenes().has(nodo.entidad)"
       [class.destino]="destinos().has(nodo.entidad)"
       (click)="elegir($event, {clase:'entidades', id:nodo.entidad})"
       (keydown.enter)="elegir($event, {clase:'entidades', id:nodo.entidad})"

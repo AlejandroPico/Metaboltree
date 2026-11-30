@@ -101,8 +101,12 @@ export class App {
     const atlas = this.atlas()!;
     return (atlas[ref.clase][ref.id]?.fuentes ?? []).map(id => atlas.fuentes[id]);
   }
+  intermediosDe(id: string): string[] {
+    return this.atlas()?.mapa.aristas.find(a => a.id === id)?.intermediarios ?? [];
+  }
   reaccionesDe(id: string) {
     return Object.values(this.atlas()?.relaciones ?? {}).filter(r =>
+      this.intermediosDe(r.id).includes(id) ||
       [...r.sustratos, ...r.productos].some(participante => participante.entidad === id));
   }
   entidadesDeRuta(id: string) {
@@ -165,6 +169,11 @@ export class App {
     this.zona.set(id);
     if (id) this.mapa()?.centrar({ clase: 'rutas', id });
     else this.mapa()?.ajustar();
+  }
+
+  elegirDesdeMapa(ref: Referencia | null): void {
+    if (ref) this.mapa()?.dejarSitioParaFicha(ref);
+    this.elegir(ref);
   }
 
   elegir(ref: Referencia | null, centrar = false): void {

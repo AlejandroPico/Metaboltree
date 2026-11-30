@@ -2,7 +2,7 @@
 
 ## Estado a 30 de noviembre de 2026
 
-Versión **0.3.0** en **main**. Primer lote del visor vectorial, con 22 dibujos moleculares, 19 reacciones y 24 anotaciones seleccionables. La lámina está registrada como referencia editorial. El visor carga exclusivamente las piezas dibujadas.
+Versión **0.3.0** en **main**. Primer lote del visor vectorial, con 28 dibujos moleculares, 21 reacciones y 32 anotaciones seleccionables. La lámina está registrada como referencia editorial. El visor carga exclusivamente las piezas dibujadas.
 
 Siguiente lote **01.4–01.5**. Inventariar y cotejar casilla por casilla en C5–E6 y F5–G6. Cada sublote debe anotar los elementos visibles, su evidencia y el recuento de interacciones verificado.
 
@@ -30,7 +30,7 @@ Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**.
 | 01.2 | Cerrado | La figura resumen queda excluida de toda decisión visual por instrucción de Alejandro. |
 | 01.3 | Cerrado | Registrados los 120 sectores de la retícula editorial A–L por 1–10 en mols/mapa/cobertura.json. El estado de un sector mide dibujo e interacción cotejados. |
 | 01.4 | Pendiente | Inventariar símbolos, abreviaturas, flechas, compuestos, etiquetas de enzimas y variantes. Registrar denominadores por zona y tipo de elemento. |
-| 01.5 | En curso | Primer lote vectorial de 22 estructuras y 19 reacciones. Inventariar el resto de rótulos, cruces, trazos y enlaces antes de cerrar cada sector. |
+| 01.5 | En curso | Primer lote vectorial de 28 estructuras y 21 reacciones. Inventariar el resto de rótulos, cruces, trazos y enlaces antes de cerrar cada sector. |
 
 ## 02 · Metabolismo central y correspondencia gráfica
 

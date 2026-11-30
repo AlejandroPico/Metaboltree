@@ -89,6 +89,7 @@ export interface Arista {
   id: string;
   ruta: string;
   segmentos: {d: string; color: ColorLamina; discontinuo: boolean; inicio: boolean; fin: boolean}[];
+  intermediarios?: string[];
   enzima: {x: number; y: number; giro: number; ancla: AnclaSvg; lineas: string[]};
   etiqueta: [number, number];
 }

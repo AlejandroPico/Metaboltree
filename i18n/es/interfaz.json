@@ -39,7 +39,7 @@
   "articuloPendiente": "Artículo extenso pendiente de redacción. La ficha reúne los datos disponibles en esta versión.",
   "version": "Versión",
   "repo": "Repositorio",
-  "cobertura": "Primer lote vectorial. Incluye glucólisis, la rama a lactato y trazados del ciclo de Krebs.",
+  "cobertura": "Primer lote vectorial. Incluye glucólisis, destinos del piruvato y el recorrido del ciclo de Krebs.",
   "acercaTexto": "Recreación vectorial e interactiva de rutas metabólicas a partir de la lámina de Gerhard Michal.",
   "directa": "Sentido mostrado",
   "reversible": "Reversible",
@@ -81,5 +81,6 @@
   "laminaCredito": "Biochemical Pathways · Gerhard Michal · Roche Diagnostics, 4.ª edición",
   "laminaError": "No se ha podido cargar la lámina de referencia.",
   "laminaCargando": "Cargando la lámina",
-  "enLamina": "Localizar leyenda original"
+  "enLamina": "Localizar leyenda original",
+  "intermediariosVectoriales": "Intermediarios dibujados"
 }

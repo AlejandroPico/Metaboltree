@@ -1,0 +1,25 @@
+{
+  "id": "lactoil-thpp",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario-unido-al-complejo"
+  ],
+  "formula": null,
+  "convencionFormula": null,
+  "composicion": null,
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_piruvato",
+    "lamina_roche_archivo"
+  ],
+  "estado": "proyeccion-condensada"
+}

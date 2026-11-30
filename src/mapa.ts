@@ -30,12 +30,20 @@ export class Mapa {
   });
   readonly origenes = computed(() => new Set(this.reaccionActiva()?.sustratos.map(p => p.entidad)));
   readonly destinos = computed(() => new Set(this.reaccionActiva()?.productos.map(p => p.entidad)));
+  readonly intermedios = computed(() => {
+    const ref = this.seleccion();
+    return new Set(ref?.clase === 'relaciones'
+      ? this.atlas().mapa.aristas.find(a => a.id === ref.id)?.intermediarios : []);
+  });
   readonly conectadas = computed(() => {
     const ref = this.seleccion();
     if (ref?.clase !== 'entidades') return new Set<string>();
-    return new Set(Object.values(this.atlas().relaciones).filter(r =>
-      [...r.sustratos, ...r.productos].some(p => p.entidad === ref.id)
-    ).map(r => r.id));
+    const atlas = this.atlas();
+    return new Set(atlas.mapa.aristas.filter(a => {
+      const r = atlas.relaciones[a.id];
+      return a.intermediarios?.includes(ref.id) ||
+        [...r.sustratos, ...r.productos].some(p => p.entidad === ref.id);
+    }).map(a => a.id));
   });
   private readonly reaccionActiva = computed(() => {
     const ref = this.seleccion();
@@ -67,6 +75,27 @@ export class Mapa {
     if (ref.clase === 'entidades' && nodo) this.centrarPunto(nodo.x, nodo.y, 3.8);
     else if (ref.clase === 'entidades' && anotacion) this.centrarPunto(anotacion.x, anotacion.y, 3.8);
     if (ref.clase === 'relaciones' && arista) this.centrarPunto(...arista.etiqueta, 3.8);
+  }
+
+  dejarSitioParaFicha(ref: Referencia): void {
+    const matrix = this.svg().nativeElement.getScreenCTM();
+    if (!matrix || ref.clase === 'rutas') return;
+    const atlas = this.atlas().mapa;
+    const punto = ref.clase === 'entidades'
+      ? atlas.nodos.find(n => n.entidad === ref.id) ?? atlas.anotaciones.find(a => a.entidad === ref.id)
+      : undefined;
+    const otro = ref.clase === 'relaciones' ? atlas.aristas.find(a => a.id === ref.id)?.etiqueta : undefined;
+    const coords = punto ? [punto.x, punto.y] : otro;
+    if (!coords) return;
+    const pantalla = new DOMPoint(coords[0], coords[1]).matrixTransform(matrix);
+    const apilada = innerWidth <= 680;
+    const dx = apilada ? 0 : Math.max(0, pantalla.x - (innerWidth - 428));
+    const dy = apilada ? Math.max(0, pantalla.y - innerHeight * .51) : 0;
+    if (!dx && !dy) return;
+    const a = this.coordenadas({x: 0, y: 0});
+    const b = this.coordenadas({x: dx, y: dy});
+    const box = this.caja();
+    this.camara.set({...box, x: box.x + b.x - a.x, y: box.y + b.y - a.y});
   }
 
   private encuadre(zona: Caja, margen: number): Caja {

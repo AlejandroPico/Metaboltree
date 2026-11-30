@@ -1,6 +1,6 @@
 # Metaboltree
 
-Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones y ciclos. La versión 0.3.0 publica un primer lote de reconstrucción vectorial en glucólisis, la rama a lactato y Krebs.
+Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones y ciclos. La versión 0.3.0 publica un primer lote de reconstrucción vectorial en glucólisis, los destinos del piruvato y Krebs.
 
 ## Ejecutar
 

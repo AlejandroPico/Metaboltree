@@ -204,3 +204,7 @@ input[type="search"] { display: block; padding: 8px 10px; width: 100%; min-width
   .lector h1 { font-size: clamp(28px, 7vw, 42px); }
   .coleccion-rutas { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 680px) {
+  .ficha-mapa { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); max-height: 43dvh; }
+}

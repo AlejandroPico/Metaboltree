@@ -119,6 +119,9 @@ def validate(catalog, sources, map_data):
                 f"Mapa: punto de enfoque fuera de lámina {key}")
         require(edge["enzima"]["ancla"] in anclas and all(edge["enzima"]["lineas"]),
                 f"Mapa: rótulo de enzima inválido {key}")
+        intermedios = edge.get("intermediarios", [])
+        require(len(set(intermedios)) == len(intermedios)
+                and set(intermedios) <= formas.keys(), f"Mapa: intermediarios inválidos {key}")
         edge_ids.add(key)
 
     notes = map_data["anotaciones"]

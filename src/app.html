@@ -26,7 +26,7 @@
 
     @if (vista() === 'mapa') {
       <main class="editor-mapa">
-        <mt-mapa [atlas]="data" [locale]="lengua" [seleccion]="seleccion()" [zona]="zona()" (elegido)="elegir($event)"/>
+        <mt-mapa [atlas]="data" [locale]="lengua" [seleccion]="seleccion()" [zona]="zona()" (elegido)="elegirDesdeMapa($event)"/>
         @if (leyendaVisible()) {
           <aside class="leyenda-flotante" [attr.aria-label]="t('leyenda')">
             <header class="cabeza-panel">
@@ -225,6 +225,14 @@
             <button class="vinculo-ficha" (click)="irFicha({clase: 'entidades', id: p.entidad})">
               <span class="coeficiente">{{ p.coeficiente }}</span>{{ nombreEntidad(p.entidad) }}
             </button>
+          }
+          @if (intermediosDe(ref.id); as intermedios) {
+            @if (intermedios.length) {
+              <h3>{{ t('intermediariosVectoriales') }}</h3>
+              @for (id of intermedios; track id) {
+                <button class="vinculo-ficha" (click)="irFicha({clase: 'entidades', id})">{{ nombreEntidad(id) }}</button>
+              }
+            }
           }
           <p class="nota-ficha">{{ t('organizacion') }}</p>
         }

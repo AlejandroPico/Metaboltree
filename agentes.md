@@ -4,7 +4,7 @@
 
 Versión de aplicación 0.3.0. Leer este archivo y [tareas.md](tareas.md) antes de cambiar datos, interfaz, artículos o infraestructura. El mapa es la entrada principal. El objetivo es transcribir la lámina de referencia por sectores y ampliar posteriormente la cobertura a rutas acreditadas que queden fuera de la lámina. El estado de cada sector se declara en el plan. La numeración de hitos es estable y se conserva después del cierre.
 
-El primer lote vectorial reconstruye elementos de la glucólisis, la rama a lactato y el ciclo de Krebs. El catálogo conserva fichas de relaciones y entidades pendientes de dibujo. El atlas comparte el espacio de coordenadas de la referencia, con una cámara inicial que encuadra la zona ya dibujada. El inventario y las tareas guían la ampliación.
+El primer lote vectorial reconstruye elementos de la glucólisis, los destinos del piruvato y el ciclo de Krebs. El catálogo conserva fichas de relaciones y entidades pendientes de dibujo. El atlas comparte el espacio de coordenadas de la referencia, con una cámara inicial que encuadra la zona ya dibujada. El inventario y las tareas guían la ampliación.
 
 ## 2. Referencias y alcance
 

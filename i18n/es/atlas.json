@@ -281,6 +281,36 @@
         "Coenzima Q reducida",
         "QH2"
       ]
+    },
+    "lactoil-thpp": {
+      "nombre": "2-(α-lactoil)-ThPP",
+      "etiqueta": "2-(α-LACTOYL)-ThPP",
+      "alias": []
+    },
+    "hidroxietil-thpp": {
+      "nombre": "2-(α-hidroxietil)-ThPP",
+      "etiqueta": "2-(α-HYDROXY- ETHYL)-ThPP",
+      "alias": []
+    },
+    "acetildihidrolipoamida": {
+      "nombre": "6-S-acetildihidrolipoamida unida al complejo",
+      "etiqueta": "6-S-ACETYL- DIHYDROLIPOATE",
+      "alias": []
+    },
+    "aducto-oxoglutarato-thpp": {
+      "nombre": "Aducto del 2-oxoglutarato con ThPP",
+      "etiqueta": "ThPP",
+      "alias": []
+    },
+    "aducto-descarboxilado-thpp": {
+      "nombre": "Intermediario descarboxilado unido a ThPP",
+      "etiqueta": "ThPP",
+      "alias": []
+    },
+    "succinildihidrolipoamida": {
+      "nombre": "S-succinildihidrolipoamida unida al complejo",
+      "etiqueta": "E–Lip",
+      "alias": []
     }
   },
   "relaciones": {
