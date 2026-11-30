@@ -2,9 +2,9 @@
 
 ## 1. Punto de partida
 
-Versión de aplicación 0.1.0. Leer este archivo y [tareas.md](tareas.md) antes de cambiar datos, interfaz, artículos o infraestructura. El mapa es la entrada principal. El objetivo es transcribir la lámina de referencia por sectores y ampliar posteriormente la cobertura a rutas acreditadas que queden fuera de la lámina. El estado de cada sector se declara en el plan. La numeración de hitos es estable y se conserva después del cierre.
+Versión de aplicación 0.2.0. Leer este archivo y [tareas.md](tareas.md) antes de cambiar datos, interfaz, artículos o infraestructura. El mapa es la entrada principal. El objetivo es transcribir la lámina de referencia por sectores y ampliar posteriormente la cobertura a rutas acreditadas que queden fuera de la lámina. El estado de cada sector se declara en el plan. La numeración de hitos es estable y se conserva después del cierre.
 
-El primer mapa incluye el recorrido de glucólisis, dos destinos del piruvato, el ciclo de Krebs con la aconitasa desdoblada y una vista agrupada del ciclo de Calvin. La ficha del agua prueba el formato completo de estructura y los primeros textos prueban el lector. Una ruta incluida puede contener variantes y subpasos pendientes. El mapa de cobertura guiará la ampliación.
+La lámina íntegra se muestra desde el archivo público de la 4.ª edición. La interacción de 0.2.0 se limita a los elementos cotejados con los rótulos y trazos reales de la lámina. El catálogo conserva fichas de relaciones y entidades cuya posición todavía está por comprobar. La ficha del agua prueba el formato completo de estructura y los primeros textos prueban el lector. Una ruta incluida puede contener variantes y subpasos pendientes. El mapa de cobertura guiará la ampliación.
 
 ## 2. Referencias y alcance
 
@@ -12,14 +12,14 @@ El primer mapa incluye el recorrido de glucólisis, dos destinos del piruvato, e
 | --- | --- |
 | Rutas metabolicas.jpg, 2048 × 1422 | Lámina principal aportada por Alejandro. Los rótulos coinciden con *Biochemical Pathways*, Roche, parte 1. Candidata a la 4.ª edición. Cotejar edición y recorte antes de transcribir coordenadas. |
 | [Archivo de la lámina](https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md) y [copia de los PDF originales](https://zenodo.org/records/4446230) | Fuentes de cotejo. El PNG archivado ofrece 13.659 × 9.574 píxeles. |
-| Rutas metabolicas resumen.jpg, 890 × 645 | Figura 16.13 aportada por Alejandro. Orienta agrupación temática, accesibilidad de las zonas y recorrido introductorio. Obra y crédito por documentar. |
+| Rutas metabolicas resumen.jpg, 890 × 645 | Figura 16.13 aportada por Alejandro. Excluida de toda representación visual, geometría, paleta y ordenamiento de la lámina. |
 | [Techtree](https://github.com/AlejandroPico/Techtree) | Menú de iconos fijo arriba a la derecha, paneles flotantes, selección, filtros, cámara y navegación. |
 | [Relitree](https://github.com/AlejandroPico/Relitree) | Índice lateral, ficha y lector de enciclopedia enlazados al visor. |
 | [Molecular](https://github.com/AlejandroPico/Molecular) | Futuro visor de estructuras, mediante un contrato de intercambio basado en SMILES, IDs y grafo atómico. |
 | [Rhea](https://www.rhea-db.org/), [ChEBI](https://www.ebi.ac.uk/chebi/), [Reactome](https://reactome.org/) | Identidad química, reacciones, variantes, dirección y evidencia. |
 | [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) | Identificadores y descriptores moleculares mediante propiedades explícitas. |
 
-Registrar edición, orientación, resolución y procedencia de una lámina antes de un cotejo. Guardar un sistema de coordenadas normalizado, inventarios por sectores, recortes privados para control editorial y una tabla de discrepancias. La lámina histórica y la evidencia bioquímica pueden divergir. Conservar ambos testimonios con su procedencia, aclarar el conflicto y documentar quién verificó la decisión. Para la distribución pública usar trazados y diagramas propios y medios con derechos documentados. Para un texto ilegible usar estado pendiente, coordenadas y consulta a fuentes paralelas. Cualquier cifra de cobertura indicará su denominador, edición y reglas de inclusión.
+Registrar edición, orientación, resolución y procedencia de una lámina antes de un cotejo. Guardar un sistema de coordenadas normalizado, inventarios por sectores, recortes privados para control editorial y una tabla de discrepancias. La lámina histórica y la evidencia bioquímica pueden divergir. Conservar ambos testimonios con su procedencia, aclarar el conflicto y documentar quién verificó la decisión. La lámina histórica se enlaza a un archivo público con crédito a Roche y Gerhard Michal. El repositorio contiene las coordenadas de interacción y los datos propios. Para un texto ilegible usar estado pendiente, coordenadas y consulta a fuentes paralelas. Cualquier cifra de cobertura indicará su denominador, edición y reglas de inclusión.
 
 ## 3. Repositorio y ejecución
 
@@ -31,7 +31,8 @@ Registrar edición, orientación, resolución y procedencia de una lámina antes
 | `mols/entidades/<familia>/<id>.json` | Una entidad canónica por archivo, independiente de idioma y posición. |
 | `mols/relaciones/<ruta>/<id>.json` | Una reacción o transformación por archivo, con roles estequiométricos y procedencia. |
 | `mols/rutas/<id>.json` | Metadatos de rutas, categoría visual, alcance y fuentes. |
-| `mols/mapa/atlas.json` | Ocurrencias cartográficas, zonas, coordenadas y segmentos de aristas. |
+| `mols/mapa/atlas.json` | Fuente visual, zonas enfocables, posiciones de moléculas y segmentos de reacción cotejados sobre las flechas originales. |
+| `mols/mapa/cobertura.json` | Rejilla A–L por 1–10 y registro del estado de transcripción de todos los sectores. |
 | `mols/fuentes.json` | Referencias bibliográficas por clave estable, con URL y fecha de consulta. |
 | `i18n/<locale>/interfaz.json` | Diccionario de interfaz por clave. El español es el idioma inicial. |
 | `i18n/<locale>/atlas.json` | Rótulos, nombres, sinónimos y subtítulos por tipo e ID. |
@@ -56,9 +57,13 @@ Al incorporar una zona, asociar cada conexión a IDs canónicos y comprobar que 
 
 ## 5. Visor y navegación
 
-La visualización inicial es una lámina panorámica, con agrupación cromática, rectángulos de entidades y flechas seleccionables. Glucólisis, Krebs y Calvin tienen tratamiento espacial propio. La cámara permite rueda, arrastre, pellizco, botones y ajuste. Mostrar sentido, resaltar origen y destino con estilos y palabras, y atenuar áreas fuera del foco. Los nodos y aristas tienen nombre accesible y activación por teclado. La búsqueda reconoce nombres, alias, fórmula y números EC. El panel contextual lleva a la enciclopedia, sus fuentes y vínculos.
+La visualización inicial ocupa el 100 % del área visible. El dibujo base conserva posiciones, estructuras químicas, texto, color, curvas, flechas continuas y discontinuas de la lámina principal. El SVG interactivo registra áreas transparentes para los elementos cotejados. El resaltado aparece al enfocar, seleccionar o pasar el puntero. No desarrollar esquemas de cajas, líneas ortogonales genéricas, paneles de color, marcos ni zonas rellenas visibles por defecto. La cámara admite rueda, arrastre, pellizco, teclas + y −, Inicio y doble clic de fondo para reajustar. No añadir un widget de zoom.
 
-Menú de iconos fijo arriba a la derecha con búsqueda, zonas, ojo, enciclopedia, pantalla completa, tema y Acerca de. El ojo ofrece la lámina. Las vistas alternativas requieren una fase propia y comparten identidad, selección, enlaces y filtros. Mantener la pantalla utilizable en escritorio, tablet y móvil. Usar paneles cuadrados y evitar textos decorativos. La base de los fragmentos es `#mapa/<clase>/<id>` o `#enciclopedia/<clase>/<id>`. La cámara queda independiente de los datos científicos y de las traducciones.
+La única barra visible es la de iconos de la esquina superior derecha, según Techtree y Relitree. La marca, título y subtítulo aparecen en Acerca de. Los filtros y la ficha de selección se abren a demanda. La leyenda se abre y cierra como ventana inferior derecha y explica las convenciones según la leyenda impresa de Roche. La fuente visual es un recurso externo fijado por revisión. El SVG usa una vista general ligera y una capa de detalle de 13.659 × 9.574 al acercarse. El visor mantiene el color de la lámina en todos los temas.
+
+Los nodos y flechas cotejados tienen nombre accesible y activación por teclado. La búsqueda reconoce nombres, alias, fórmulas y números EC. La ficha enlaza con la enciclopedia y viceversa. Usar `#mapa/<clase>/<id>` o `#enciclopedia/<clase>/<id>` para enlaces. Ofrecer localización en mapa solo a entidades, reacciones y rutas con coordenadas contrastadas. La ventana de ficha mantiene la diferencia entre presencia en el catálogo y disponibilidad de interacción sobre la lámina.
+
+Para añadir un lote, partir de una celda de la rejilla, inventariar cada rótulo, estructura, flecha, cofactor, puente y nota. Registrar también los trazos que salgan de la celda. Cotejar dos veces las posiciones a resolución de detalle y activar cada selección sobre su elemento antes de marcar la celda como cotejada. Las curvas de interacción deben derivar de la flecha de la lámina. Si se vectoriza el dibujo después, conservar sus formas, colores y relaciones uno a uno y verificar la superposición con la referencia.
 
 ## 6. Internacionalización y enciclopedia
 

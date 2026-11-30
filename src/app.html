@@ -1,7 +1,5 @@
 <ng-template #sinDatos>
   <main class="arranque">
-    <img src="favicon.svg" width="44" height="44" alt="">
-    <h1>Metaboltree</h1>
     @if (fallo()) {
       <p>{{ arranque.error }}</p>
       <button class="accion" (click)="cargar()">{{ arranque.reintentar }}</button>
@@ -13,65 +11,46 @@
 
 @if (atlas(); as data) {
   @if (locale(); as lengua) {
-    <header class="cabecera">
-      <a class="marca" href="#mapa" (click)="$event.preventDefault(); elegir(null)">
-        <img src="favicon.svg" width="42" height="42" alt="">
-        <span><strong>Metaboltree</strong><small>{{ t('subtitulo') }}</small></span>
-      </a>
-      <nav class="herramientas" [attr.aria-label]="t('atlasMetabolico')">
-        @for (item of herramientas; track item.id) {
-          <button class="icono" [title]="t(item.texto)" [attr.aria-label]="t(item.texto)"
-            [class.activo]="panel() === item.id || (item.id === 'libro' && vista() === 'enciclopedia')"
-            (click)="accion(item.id)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos[item.id]"/></svg>
-          </button>
-        }
-      </nav>
-    </header>
+    <nav class="herramientas" [attr.aria-label]="t('atlasMetabolico')">
+      @for (item of herramientas; track item.id) {
+        <button class="icono" [class.pantalla]="item.id === 'pantalla'"
+          [title]="t(item.texto)" [attr.aria-label]="t(item.texto)"
+          [attr.aria-pressed]="item.id === 'leyenda' ? leyendaVisible() : null"
+          [class.activo]="panel() === item.id || (item.id === 'libro' && vista() === 'enciclopedia') ||
+            (item.id === 'leyenda' && vista() === 'mapa' && leyendaVisible())"
+          (click)="accion(item.id)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos[item.id]"/></svg>
+        </button>
+      }
+    </nav>
 
     @if (vista() === 'mapa') {
       <main class="editor-mapa">
-        <div class="franja-mapa">
-          <h1>{{ t('vistaLamina') }}</h1>
-          <div class="franja-zonas" [attr.aria-label]="t('zonas')">
-            @for (reg of data.mapa.zonas; track reg.id) {
-              <button class="chip" [class]="'chip ' + data.rutas[reg.id].color"
-                [attr.aria-pressed]="zona() === reg.id"
-                (click)="resaltar(zona() === reg.id ? null : reg.id)">
-                <i aria-hidden="true"></i>{{ lengua.atlas.rutas[reg.id].nombre }}
+        <mt-mapa [atlas]="data" [locale]="lengua" [seleccion]="seleccion()" [zona]="zona()" (elegido)="elegir($event)"/>
+        @if (leyendaVisible()) {
+          <aside class="leyenda-flotante" [attr.aria-label]="t('leyenda')">
+            <header class="cabeza-panel">
+              <h2>{{ t('leyenda') }}</h2>
+              <button class="icono" [attr.aria-label]="t('cerrar')" (click)="leyendaVisible.set(false)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos['cerrar']"/></svg>
               </button>
-            }
-          </div>
-        </div>
-        <div class="superficie">
-          <mt-mapa [atlas]="data" [locale]="lengua" [seleccion]="seleccion()" [zona]="zona()" (elegido)="elegir($event)"/>
-          <div class="barra-inferior">
-            <div class="leyenda-mapa">
+            </header>
+            <ul class="convenciones">
+              <li><i class="muestra general"></i>{{ t('leyendaGeneral') }}</li>
+              <li><i class="muestra plantas"></i>{{ t('leyendaPlantas') }}</li>
+              <li><i class="muestra animales"></i>{{ t('leyendaAnimales') }}</li>
+              <li><i class="muestra microbios"></i>{{ t('leyendaMicrobios') }}</li>
+              <li><i class="muestra general"></i>{{ t('leyendaContinua') }}</li>
+              <li><i class="muestra discontinua"></i>{{ t('leyendaDiscontinua') }}</li>
+              <li><i class="muestra regulacion"></i>{{ t('leyendaRegulacion') }}</li>
               @if (seleccion()?.clase === 'relaciones') {
-                <span><i class="marca-origen"></i>{{ t('origen') }}</span>
-                <span><i class="marca-destino"></i>{{ t('destino') }}</span>
-              } @else {
-                <span class="ayuda-mapa">{{ t('ayudaMapa') }}</span>
+                <li><i class="muestra realce-origen"></i>{{ t('origen') }}</li>
+                <li><i class="muestra realce-destino"></i>{{ t('destino') }}</li>
               }
-            </div>
-            <div class="controles-zoom">
-              <button class="icono" [attr.aria-label]="t('alejar')" [title]="t('alejar')" (click)="mapa()?.zoom(1 / 1.3)">
-                <svg viewBox="0 0 24 24"><path [attr.d]="iconos['menos']"/></svg>
-              </button>
-              <output>{{ mapa()?.porcentaje() ?? 100 }} %</output>
-              <button class="icono" [attr.aria-label]="t('acercar')" [title]="t('acercar')" (click)="mapa()?.zoom(1.3)">
-                <svg viewBox="0 0 24 24"><path [attr.d]="iconos['mas']"/></svg>
-              </button>
-              <button class="icono ajuste" [attr.aria-label]="t('ajustar')" [title]="t('ajustar')" (click)="mapa()?.ajustar()">
-                <svg viewBox="0 0 24 24"><path [attr.d]="iconos['punto']"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <footer class="pie-mapa">
-          <span>{{ t('cobertura') }}</span>
-          <span>{{ data.mapa.aristas.length }} {{ t('rxns') }}</span>
-        </footer>
+            </ul>
+            <button class="resultado leyenda-original" (click)="mapa()?.centrarLeyenda(); leyendaVisible.set(false)">{{ t('enLamina') }}</button>
+          </aside>
+        }
       </main>
     } @else {
       <main class="enciclopedia">
@@ -170,10 +149,14 @@
       }
       @case ('acerca') {
         <section class="flotante" [attr.aria-label]="t('acerca')">
-          <h2>Metaboltree</h2>
+          <div class="marca-acerca">
+            <img src="favicon.svg" width="42" height="42" alt="">
+            <div><h2>Metaboltree</h2><p>{{ t('subtitulo') }}</p></div>
+          </div>
           <p>{{ t('version') }} {{ data.version }}</p>
-          <p>{{ t('acercaTexto') }}</p>
-          <a href="https://github.com/AlejandroPico/Metaboltree">{{ t('repo') }}</a>
+          <p>{{ t('cobertura') }}</p>
+          <a class="resultado" [href]="data.fuentes[data.mapa.lamina.fuente].url" target="_blank" rel="noopener">{{ t('laminaCredito') }}</a>
+          <a class="resultado" href="https://github.com/AlejandroPico/Metaboltree">{{ t('repo') }}</a>
         </section>
       }
     }

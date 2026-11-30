@@ -1,43 +1,36 @@
 {
   "id": "atlas",
-  "ancho": 1350,
-  "alto": 894,
+  "ancho": 2048,
+  "alto": 1435.504,
+  "lamina": {
+    "vista": "https://raw.githubusercontent.com/usnish/biochemical-pathways-poster/05340af6eb7e456e1024673fba4110e541e6ddd9/poster_thumb.jpg",
+    "detalle": "https://raw.githubusercontent.com/usnish/biochemical-pathways-poster/05340af6eb7e456e1024673fba4110e541e6ddd9/prebuilt_hires.png",
+    "fuente": "lamina_roche_archivo",
+    "anchoPx": 13659,
+    "altoPx": 9574,
+    "sha256": "c5b78c615c105ad8e5ffbad475caa1ca5a6445f01470140675a7978816c71842"
+  },
   "zonas": [
     {
       "id": "glucolisis",
-      "x": 42,
-      "y": 37,
-      "ancho": 535,
-      "alto": 700,
-      "notaX": 65,
-      "notaY": 69
+      "x": 317,
+      "y": 673,
+      "ancho": 447,
+      "alto": 146
     },
     {
       "id": "piruvato",
-      "x": 415,
-      "y": 755,
-      "ancho": 893,
-      "alto": 104,
-      "notaX": 434,
-      "notaY": 781
+      "x": 720,
+      "y": 675,
+      "ancho": 190,
+      "alto": 168
     },
     {
       "id": "krebs",
-      "x": 603,
-      "y": 369,
-      "ancho": 705,
-      "alto": 368,
-      "notaX": 629,
-      "notaY": 401
-    },
-    {
-      "id": "calvin",
-      "x": 603,
-      "y": 37,
-      "ancho": 705,
-      "alto": 314,
-      "notaX": 629,
-      "notaY": 69
+      "x": 901,
+      "y": 590,
+      "ancho": 266,
+      "alto": 251
     }
   ],
   "nodos": [
@@ -45,217 +38,199 @@
       "id": "glucosa",
       "ruta": "glucolisis",
       "entidad": "glucosa",
-      "x": 232,
-      "y": 124,
-      "ancho": 154
+      "x": 348.8,
+      "y": 803.5,
+      "ancho": 21.666666666666668,
+      "alto": 27.666666666666668
     },
     {
       "id": "glucosa-6-fosfato",
       "ruta": "glucolisis",
       "entidad": "glucosa-6-fosfato",
-      "x": 232,
-      "y": 187,
-      "ancho": 154
+      "x": 347.8,
+      "y": 704,
+      "ancho": 21.666666666666668,
+      "alto": 26
     },
     {
       "id": "fructosa-6-fosfato",
       "ruta": "glucolisis",
       "entidad": "fructosa-6-fosfato",
-      "x": 232,
-      "y": 250,
-      "ancho": 154
+      "x": 402.8,
+      "y": 703.7,
+      "ancho": 30.333333333333332,
+      "alto": 27.333333333333332
     },
     {
       "id": "fructosa-16-bisfosfato",
       "ruta": "glucolisis",
       "entidad": "fructosa-16-bisfosfato",
-      "x": 232,
-      "y": 313,
-      "ancho": 154
+      "x": 478.3,
+      "y": 704.3,
+      "ancho": 26,
+      "alto": 26.666666666666668
     },
     {
       "id": "gliceraldehido-3-fosfato",
       "ruta": "glucolisis",
       "entidad": "gliceraldehido-3-fosfato",
-      "x": 232,
-      "y": 397,
-      "ancho": 154
+      "x": 518.5,
+      "y": 700.8,
+      "ancho": 21.666666666666668,
+      "alto": 29
     },
     {
       "id": "dihidroxiacetona-fosfato",
       "ruta": "glucolisis",
       "entidad": "dihidroxiacetona-fosfato",
-      "x": 451,
-      "y": 397,
-      "ancho": 161
+      "x": 519.7,
+      "y": 751,
+      "ancho": 22.666666666666668,
+      "alto": 24
     },
     {
       "id": "13-bisfosfoglicerato",
       "ruta": "glucolisis",
       "entidad": "13-bisfosfoglicerato",
-      "x": 232,
-      "y": 460,
-      "ancho": 154
+      "x": 576,
+      "y": 704.3,
+      "ancho": 22,
+      "alto": 22.666666666666668
     },
     {
       "id": "3-fosfoglicerato",
       "ruta": "glucolisis",
       "entidad": "3-fosfoglicerato",
-      "x": 232,
-      "y": 523,
-      "ancho": 154
+      "x": 623,
+      "y": 704.8,
+      "ancho": 18.666666666666668,
+      "alto": 22.333333333333332
     },
     {
       "id": "2-fosfoglicerato",
       "ruta": "glucolisis",
       "entidad": "2-fosfoglicerato",
-      "x": 232,
-      "y": 586,
-      "ancho": 154
+      "x": 665.8,
+      "y": 704.2,
+      "ancho": 17.666666666666668,
+      "alto": 23.666666666666668
     },
     {
       "id": "fosfoenolpiruvato",
       "ruta": "glucolisis",
       "entidad": "fosfoenolpiruvato",
-      "x": 232,
-      "y": 649,
-      "ancho": 154
+      "x": 705.3,
+      "y": 703,
+      "ancho": 17.333333333333332,
+      "alto": 21.333333333333332
     },
     {
       "id": "piruvato",
       "ruta": "glucolisis",
       "entidad": "piruvato",
-      "x": 232,
-      "y": 708,
-      "ancho": 154
+      "x": 745.7,
+      "y": 705.7,
+      "ancho": 23.333333333333332,
+      "alto": 18.666666666666668
     },
     {
       "id": "lactato",
       "ruta": "piruvato",
       "entidad": "lactato",
-      "x": 526,
-      "y": 825,
-      "ancho": 124
+      "x": 757.3,
+      "y": 793.3,
+      "ancho": 24,
+      "alto": 24
     },
     {
       "id": "acetil-coa",
-      "ruta": "piruvato",
+      "ruta": "krebs",
       "entidad": "acetil-coa",
-      "x": 846,
-      "y": 825,
-      "ancho": 124
+      "x": 921.8,
+      "y": 707,
+      "ancho": 23.666666666666668,
+      "alto": 20.666666666666668
     },
     {
       "id": "oxalacetato",
       "ruta": "krebs",
       "entidad": "oxalacetato",
-      "x": 825,
-      "y": 466,
-      "ancho": 130
+      "x": 967.7,
+      "y": 675.7,
+      "ancho": 30,
+      "alto": 22
     },
     {
       "id": "citrato",
       "ruta": "krebs",
       "entidad": "citrato",
-      "x": 1044,
-      "y": 466,
-      "ancho": 117
+      "x": 968.7,
+      "y": 755.2,
+      "ancho": 18.666666666666668,
+      "alto": 22.333333333333332
     },
     {
       "id": "cis-aconitato",
       "ruta": "krebs",
       "entidad": "cis-aconitato",
-      "x": 1209,
-      "y": 510,
-      "ancho": 126
+      "x": 987.3,
+      "y": 806.8,
+      "ancho": 22.666666666666668,
+      "alto": 18.333333333333332
     },
     {
       "id": "isocitrato",
       "ruta": "krebs",
       "entidad": "isocitrato",
-      "x": 1209,
-      "y": 584,
-      "ancho": 118
+      "x": 1045,
+      "y": 813.8,
+      "ancho": 26,
+      "alto": 27.666666666666668
     },
     {
       "id": "2-oxoglutarato",
       "ruta": "krebs",
       "entidad": "2-oxoglutarato",
-      "x": 1144,
-      "y": 673,
-      "ancho": 139
+      "x": 1139.5,
+      "y": 778.7,
+      "ancho": 24.333333333333332,
+      "alto": 31.333333333333332
     },
     {
       "id": "succinil-coa",
       "ruta": "krebs",
       "entidad": "succinil-coa",
-      "x": 954,
-      "y": 706,
-      "ancho": 131
+      "x": 1114,
+      "y": 623.7,
+      "ancho": 19.333333333333332,
+      "alto": 22.666666666666668
     },
     {
       "id": "succinato",
       "ruta": "krebs",
       "entidad": "succinato",
-      "x": 761,
-      "y": 673,
-      "ancho": 126
+      "x": 1070.7,
+      "y": 611.7,
+      "ancho": 25.333333333333332,
+      "alto": 21.333333333333332
     },
     {
       "id": "fumarato",
       "ruta": "krebs",
       "entidad": "fumarato",
-      "x": 701,
-      "y": 584,
-      "ancho": 121
+      "x": 1029,
+      "y": 613,
+      "ancho": 18.666666666666668,
+      "alto": 20
     },
     {
       "id": "malato",
       "ruta": "krebs",
       "entidad": "malato",
-      "x": 701,
-      "y": 510,
-      "ancho": 117
-    },
-    {
-      "id": "ribulosa-15-bisfosfato",
-      "ruta": "calvin",
-      "entidad": "ribulosa-15-bisfosfato",
-      "x": 812,
-      "y": 125,
-      "ancho": 142
-    },
-    {
-      "id": "calvin-3-fosfoglicerato",
-      "ruta": "calvin",
-      "entidad": "3-fosfoglicerato",
-      "x": 1101,
-      "y": 125,
-      "ancho": 148
-    },
-    {
-      "id": "calvin-13-bisfosfoglicerato",
-      "ruta": "calvin",
-      "entidad": "13-bisfosfoglicerato",
-      "x": 1168,
-      "y": 218,
-      "ancho": 161
-    },
-    {
-      "id": "calvin-gliceraldehido-3-fosfato",
-      "ruta": "calvin",
-      "entidad": "gliceraldehido-3-fosfato",
-      "x": 1047,
-      "y": 305,
-      "ancho": 161
-    },
-    {
-      "id": "ribulosa-5-fosfato",
-      "ruta": "calvin",
-      "entidad": "ribulosa-5-fosfato",
-      "x": 752,
-      "y": 263,
-      "ancho": 143
+      "x": 993,
+      "y": 628.5,
+      "ancho": 20.666666666666668,
+      "alto": 23.666666666666668
     }
   ],
   "aristas": [
@@ -264,398 +239,250 @@
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 138V173",
-          "fin": true
+          "d": "M347.7 788.7 L347.7 720.3"
         }
       ],
       "etiqueta": [
-        258,
-        159
-      ],
-      "nota": null
+        347.7,
+        754.5
+      ]
     },
     {
       "id": "fosfoglucosa-isomerasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 201V236",
-          "fin": true
+          "d": "M359 707.3 L386.3 707.3"
         }
       ],
       "etiqueta": [
-        258,
-        222
-      ],
-      "nota": null
+        372.7,
+        707.3
+      ]
     },
     {
       "id": "fosfofructoquinasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 264V299",
-          "fin": true
+          "d": "M422 710.7 L464 710.7"
         }
       ],
       "etiqueta": [
-        258,
-        285
-      ],
-      "nota": null
-    },
-    {
-      "id": "aldolasa",
-      "ruta": "glucolisis",
-      "segmentos": [
-        {
-          "d": "M232 327V383",
-          "fin": true
-        },
-        {
-          "d": "M232 348H441Q451 348 451 358V383",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        277,
-        342
-      ],
-      "nota": null
+        443,
+        710.7
+      ]
     },
     {
       "id": "triosa-fosfato-isomerasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M370 397H309",
-          "fin": true
+          "d": "M519.7 737 L519.7 717.3"
         }
       ],
       "etiqueta": [
-        341,
-        389
-      ],
-      "nota": null
+        519.7,
+        727.2
+      ]
     },
     {
       "id": "gap-deshidrogenasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 411V446",
-          "fin": true
+          "d": "M530.7 707 L565.7 707"
         }
       ],
       "etiqueta": [
-        258,
-        432
-      ],
-      "nota": null
+        548.2,
+        707
+      ]
     },
     {
       "id": "fosfoglicerato-quinasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 474V509",
-          "fin": true
+          "d": "M584.7 707 L615 707"
         }
       ],
       "etiqueta": [
-        258,
-        495
-      ],
-      "nota": null
+        599.8,
+        707
+      ]
     },
     {
       "id": "fosfoglicerato-mutasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 537V572",
-          "fin": true
+          "d": "M631.3 707 L658.7 707"
         }
       ],
       "etiqueta": [
-        258,
-        558
-      ],
-      "nota": null
+        645,
+        707
+      ]
     },
     {
       "id": "enolasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 600V635",
-          "fin": true
+          "d": "M674.7 707.3 L695.7 707.3"
         }
       ],
       "etiqueta": [
-        258,
-        621
-      ],
-      "nota": null
+        685.2,
+        707.3
+      ]
     },
     {
       "id": "piruvato-quinasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M232 663V694",
-          "fin": true
+          "d": "M711.3 707.3 L732.7 707.3"
         }
       ],
       "etiqueta": [
-        258,
-        680
+        722,
+        707.3
+      ]
+    },
+    {
+      "id": "aldolasa",
+      "ruta": "glucolisis",
+      "segmentos": [
+        {
+          "d": "M492.7 706.7 L511 706.7"
+        },
+        {
+          "d": "M492.7 707.3 C501 707.3 501 713 501 721.7 L501 747 C501 754.3 504.3 753.7 510.3 753.7"
+        }
       ],
-      "nota": null
+      "etiqueta": [
+        500.7,
+        707.3
+      ]
     },
     {
       "id": "lactato-deshidrogenasa",
       "ruta": "piruvato",
       "segmentos": [
         {
-          "d": "M232 722V813Q232 825 244 825H464",
-          "fin": true
+          "d": "M757 715 L757 781.7"
         }
       ],
       "etiqueta": [
-        344,
-        819
-      ],
-      "nota": null
-    },
-    {
-      "id": "piruvato-deshidrogenasa",
-      "ruta": "piruvato",
-      "segmentos": [
-        {
-          "d": "M309 708H376Q389 708 389 721V795Q389 805 399 805H761Q773 805 773 817V825H784",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        730,
-        796
-      ],
-      "nota": "dioxido-de-carbono"
+        757,
+        748.3
+      ]
     },
     {
       "id": "citrato-sintasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M890 466H985",
-          "fin": true
-        },
-        {
-          "d": "M846 811V775Q846 763 858 763H865Q875 763 875 751V565Q875 555 885 555H934Q946 555 946 543V466",
-          "fin": false
+          "d": "M937 706.3 L959 706.3 C961.7 708 960 732.3 962 743.7"
         }
       ],
       "etiqueta": [
-        944,
-        457
-      ],
-      "nota": null
+        959,
+        710.3
+      ]
     },
     {
       "id": "aconitasa-deshidratacion",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1103 466H1199Q1209 466 1209 476V496",
-          "fin": true
+          "d": "M966.7 763.7 C968 774.3 974.7 783.3 986 797.3"
         }
       ],
       "etiqueta": [
-        1160,
-        458
-      ],
-      "nota": null
+        975,
+        783
+      ]
     },
     {
       "id": "aconitasa-hidratacion",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1209 524V570",
-          "fin": true
+          "d": "M999.3 803 C1008.7 805.3 1022.3 810.3 1036 815.7"
         }
       ],
       "etiqueta": [
-        1233,
-        551
-      ],
-      "nota": null
+        1016.3,
+        808.7
+      ]
     },
     {
       "id": "isocitrato-deshidrogenasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1209 598V621Q1209 633 1197 633H1154Q1144 633 1144 643V659",
-          "fin": true
+          "d": "M1055.7 821.3 C1087.7 829 1108.3 822.3 1133.3 793.3"
         }
       ],
       "etiqueta": [
-        1171,
-        627
-      ],
-      "nota": null
-    },
-    {
-      "id": "oxoglutarato-deshidrogenasa",
-      "ruta": "krebs",
-      "segmentos": [
-        {
-          "d": "M1074 673H1030Q1018 673 1018 685V693",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        1043,
-        665
-      ],
-      "nota": null
+        1099.3,
+        822.3
+      ]
     },
     {
       "id": "succinil-coa-sintetasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M888 706H774Q761 706 761 695V687",
-          "fin": true
+          "d": "M1103.3 622 C1096.3 619 1083 614.3 1077.3 615.3"
         }
       ],
       "etiqueta": [
-        820,
-        697
-      ],
-      "nota": null
+        1091,
+        616.3
+      ]
     },
     {
       "id": "succinato-deshidrogenasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M761 659V644Q761 634 751 634H711Q701 634 701 624V598",
-          "fin": true
+          "d": "M1059.7 610.7 C1053 611.3 1045.7 613.3 1038.7 614.7"
         }
       ],
       "etiqueta": [
-        732,
-        626
-      ],
-      "nota": null
+        1048,
+        613
+      ]
     },
     {
       "id": "fumarasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M701 570V524",
-          "fin": true
+          "d": "M1021.7 618.7 C1015.7 621.7 1007 627 1000.7 631.7"
         }
       ],
       "etiqueta": [
-        677,
-        550
-      ],
-      "nota": null
+        1012.3,
+        624
+      ]
     },
     {
       "id": "malato-deshidrogenasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M701 496V476Q701 466 711 466H760",
-          "fin": true
+          "d": "M989.7 641 C985.3 648.3 978.3 657.3 971.7 665.3"
         }
       ],
       "etiqueta": [
-        731,
-        458
-      ],
-      "nota": null
-    },
-    {
-      "id": "rubisco",
-      "ruta": "calvin",
-      "segmentos": [
-        {
-          "d": "M883 125H1027",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        954,
-        115
-      ],
-      "nota": "dioxido-de-carbono"
-    },
-    {
-      "id": "calvin-fosfoglicerato-quinasa",
-      "ruta": "calvin",
-      "segmentos": [
-        {
-          "d": "M1101 139V161Q1101 174 1114 174H1155Q1168 174 1168 187V204",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        1130,
-        165
-      ],
-      "nota": "atp"
-    },
-    {
-      "id": "calvin-gap-deshidrogenasa",
-      "ruta": "calvin",
-      "segmentos": [
-        {
-          "d": "M1168 232V292Q1168 305 1155 305H1128",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        1202,
-        274
-      ],
-      "nota": "nadph"
-    },
-    {
-      "id": "regeneracion-pentosas",
-      "ruta": "calvin",
-      "segmentos": [
-        {
-          "d": "M966 305H761Q752 305 752 296V277",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        865,
-        296
-      ],
-      "nota": null
-    },
-    {
-      "id": "fosforribuloquinasa",
-      "ruta": "calvin",
-      "segmentos": [
-        {
-          "d": "M752 249V151Q752 141 762 141H782V139",
-          "fin": true
-        }
-      ],
-      "etiqueta": [
-        779,
-        199
-      ],
-      "nota": "atp"
+        980.7,
+        653
+      ]
     }
   ]
 }

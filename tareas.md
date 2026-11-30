@@ -2,9 +2,9 @@
 
 ## Estado a 30 de noviembre de 2026
 
-Versión de aplicación **0.1.0**. Rama **main**. Primer visor de sectores centrales, con glucólisis, destinos del piruvato, Krebs y Calvin agrupado. Inventario de 39 moléculas o clases de participantes, 26 relaciones, 27 apariciones cartográficas y cuatro zonas. Dos artículos piloto. La ficha del agua incorpora fórmula, SMILES, InChI, composición, enlaces y descriptores. Las demás fichas siguen en inventario estructural.
+Versión **0.2.0** en **main**. Lámina completa de la 4.ª edición de Roche visible a pantalla completa. Se han alineado 22 fichas moleculares y 19 flechas seleccionables en la glucólisis, la rama a lactato y el ciclo de Krebs. La posición de las demás relaciones del catálogo sigue por cotejar. La ficha del agua y los dos artículos piloto están disponibles.
 
-Siguiente lote **01.1–01.3**. Identificar ediciones de ambas referencias y cuadricular la lámina principal antes de transcribir el siguiente sector.
+Siguiente lote **01.4–01.5**. Inventariar y cotejar casilla por casilla en C5–E6 y F5–G6. Cada sublote debe anotar los elementos visibles, su evidencia y el recuento de interacciones verificado.
 
 Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**. Cada agente actualiza estado, fecha, versión, fuentes, criterios comprobados y sublote siguiente. Conservar los IDs aunque se desdoble un alcance. Usar lotes de un sector, una rama breve o un grupo editorial. Al cerrar una tarea se anota su evidencia reproducible y, si se ha publicado, el commit y el resultado de Actions.
 
@@ -19,15 +19,17 @@ Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**.
 | 00.5 | Cerrado | Enciclopedia navegable por secciones y enlazada a los objetos. Dos artículos piloto y un esquema original. |
 | 00.6 | Cerrado | Compilación y publicación correctas en [Actions](https://github.com/AlejandroPico/Metaboltree/actions/runs/46353966092). Comprobadas selección de reacción, ficha del agua y lectura en [Pages](https://alejandropico.github.io/Metaboltree/). Los datos generados se publican bajo rutas con hash para emparejar la web con su catálogo. |
 
+| 00.7 | Cerrado | Rehacer el visor con la lámina completa, controles de esquina de Techtree, leyenda inferior derecha y primera capa alineada con rótulos y flechas de la referencia. |
+
 ## 01 · Inventario y control de la lámina
 
 | ID | Estado | Entrega y criterio |
 | --- | --- | --- |
-| 01.1 | Revisión | Identificada la lámina Roche, parte 1. Hay [una copia de 13.659 × 9.574 píxeles](https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md). Queda cotejar la edición exacta y el recorte del JPG aportado con el original. |
-| 01.2 | Pendiente | Identificar el libro o documento de la Figura 16.13. Registrar sus categorías y cómo se corresponden con la lámina principal. |
-| 01.3 | Pendiente | Definir coordenadas normalizadas y cuadrícula de sectores de tamaño manejable. Preparar un listado con campos transcrito, cotejado, ilegible y fuera de lámina. |
+| 01.1 | Cerrado | Contrastada la 4.ª edición en la copia archivada de 13.659 × 9.574. El recorte adjunto omite la cartela y parte de la leyenda. La copia íntegra conserva cartela, leyenda y retícula. |
+| 01.2 | Cerrado | La figura resumen queda excluida de toda decisión visual por instrucción de Alejandro. |
+| 01.3 | Cerrado | Registrados los 120 sectores de la retícula editorial A–L por 1–10 en mols/mapa/cobertura.json. El estado de un sector mide interacción cotejada, con la lámina completa siempre visible. |
 | 01.4 | Pendiente | Inventariar símbolos, abreviaturas, flechas, compuestos, etiquetas de enzimas y variantes. Registrar denominadores por zona y tipo de elemento. |
-| 01.5 | Pendiente | Cotejar coordenadas y trazos de un sector piloto con la referencia ampliada. Documentar diferencias entre diagramas, apariciones y entidades. |
+| 01.5 | En curso | Primer lote de 22 entidades y 19 trazos entre glucólisis, lactato y Krebs. Revisar el resto de rótulos, flechas, enlaces entre celdas y discrepancias antes de cerrar cada sector. |
 
 ## 02 · Metabolismo central y correspondencia gráfica
 
@@ -98,3 +100,4 @@ Cada lote editorial tendrá ID del artículo, responsable, idioma, borrador, rev
 | Fecha | Versión | Resultado |
 | --- | --- | --- |
 | 2026-11-30 | 0.1.0 | Primer visor, catálogo, locales, enciclopedia piloto, flujo de compilación y plan de transcripción. |
+| 2026-11-30 | 0.2.0 | Lámina íntegra, visor a pantalla completa, menú en la esquina superior derecha, leyenda opcional y primera capa de interacción verificada sobre el original. |

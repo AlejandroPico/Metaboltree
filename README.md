@@ -1,6 +1,6 @@
 # Metaboltree
 
-Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones y ciclos. La versión inicial presenta glucólisis, conexiones del piruvato, ciclo de Krebs y una representación agrupada del ciclo de Calvin.
+Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones y ciclos. La versión 0.2.0 muestra la lámina completa de Roche a pantalla completa. La primera capa seleccionable sigue las posiciones originales de la glucólisis, la rama a lactato y la mayor parte del ciclo de Krebs.
 
 ## Ejecutar
 
@@ -19,4 +19,4 @@ El [visor publicado](https://alejandropico.github.io/Metaboltree/) se despliega 
 - [i18n](i18n) contiene el español de referencia y admite nuevos locales.
 - [enciclopedia](enciclopedia) contiene el texto y las figuras de los artículos.
 
-Las láminas facilitadas orientan el inventario y el diseño de la cartografía. El trazado de la aplicación es propio. Las fuentes de las fichas son consultables en el visor. La cobertura corresponde a los sectores registrados en el catálogo.
+La base visual se carga desde [la copia de archivo del póster de Gerhard Michal](https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md). El visor escala la copia íntegra y carga el detalle de 13.659 × 9.574 al ampliar. Las capas de selección conservan sus coordenadas en mols/mapa. La figura resumen queda excluida del diseño visual.

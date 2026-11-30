@@ -75,6 +75,12 @@ def validate(catalog, sources, map_data):
                         type(participant["coeficiente"]) in (int, float) and
                         participant["coeficiente"] > 0, f"{key}: participante inválido")
 
+    poster = map_data["lamina"]
+    require(poster["fuente"] in sources and
+            all(urlsplit(poster[key]).scheme == "https" and urlsplit(poster[key]).netloc
+                for key in ("vista", "detalle")) and
+            re.fullmatch(r"[a-f0-9]{64}", poster["sha256"]),
+            "Mapa: referencia de lámina inválida")
     zone_ids = [zone["id"] for zone in map_data["zonas"]]
     require(len(zone_ids) == len(set(zone_ids)) and set(zone_ids) <= routes.keys(),
             "Mapa: zonas desconocidas o repetidas")
@@ -83,21 +89,31 @@ def validate(catalog, sources, map_data):
         require(node["id"] not in node_ids and node["entidad"] in entities
                 and node["ruta"] in zone_ids, f"Mapa: nodo inválido {node['id']}")
         require(0 < node["x"] < map_data["ancho"] and 0 < node["y"] < map_data["alto"]
-                and node["ancho"] > 0, f"Mapa: posición inválida {node['id']}")
+                and node["ancho"] > 0 and node["alto"] > 0,
+                f"Mapa: posición inválida {node['id']}")
         node_ids.add(node["id"])
     edge_ids = set()
     for edge in map_data["aristas"]:
         key = edge["id"]
         require(key not in edge_ids and key in reactions and edge["ruta"] == reactions[key]["ruta"],
                 f"Mapa: arista inválida {key}")
-        require(edge["segmentos"] and any(s["fin"] for s in edge["segmentos"])
-                and all(re.fullmatch(r"[MLHVQCZ0-9 .,-]+", s["d"]) for s in edge["segmentos"]),
+        require(edge["ruta"] in zone_ids and edge["segmentos"] and
+                all(re.fullmatch(r"[MLHVQCZ0-9 .,-]+", s["d"]) for s in edge["segmentos"]),
                 f"Mapa: trazado inválido {key}")
-        require(edge["nota"] is None or edge["nota"] in {
-            p["entidad"] for side in ("sustratos", "productos") for p in reactions[key][side]
-        }, f"Mapa: anotación ajena a la reacción {key}")
+        require(0 < edge["etiqueta"][0] < map_data["ancho"] and
+                0 < edge["etiqueta"][1] < map_data["alto"],
+                f"Mapa: punto de enfoque fuera de lámina {key}")
         edge_ids.add(key)
-    require(edge_ids == reactions.keys(), "Hay relaciones del primer atlas sin trazado")
+
+    cobertura = read(ROOT / "mols" / "mapa" / "cobertura.json")
+    grid = cobertura["rejilla"]
+    require(cobertura["fuente"] == poster["fuente"], "Cobertura: referencia distinta de la lámina")
+    esperados = {(x, y) for x in range(grid["columnas"]) for y in range(grid["filas"])}
+    sectores = cobertura["sectores"]
+    require(len({s["id"] for s in sectores}) == len(sectores) == len(esperados) and
+            {(s["columna"], s["fila"]) for s in sectores} == esperados and
+            all(s["estado"] in {"pendiente", "en-transcripcion", "cotejado"} for s in sectores),
+            "Cobertura: sectores incompletos o repetidos")
 
 
 def safe_url(url, image):

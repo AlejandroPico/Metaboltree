@@ -26,6 +26,7 @@ export class App {
   readonly clases = clases;
   readonly vista = signal<Vista>('mapa');
   readonly panel = signal<Panel | null>(null);
+  readonly leyendaVisible = signal(false);
   readonly seleccion = signal<Referencia | null>(null);
   readonly lectura = signal<Referencia | null>(null);
   readonly articulo = signal<Articulo | null>(null);
@@ -35,10 +36,10 @@ export class App {
   readonly indice = signal('');
   readonly mapa = viewChild(Mapa);
   readonly herramientas = [
-    { id: 'buscar', texto: 'buscar' }, { id: 'filtros', texto: 'filtros' },
-    { id: 'vista', texto: 'vista' }, { id: 'libro', texto: 'enciclopedia' },
-    { id: 'pantalla', texto: 'pantallaCompleta' }, { id: 'tema', texto: 'tema' },
-    { id: 'acerca', texto: 'acerca' }
+    { id: 'buscar', texto: 'buscar' }, { id: 'vista', texto: 'vista' },
+    { id: 'libro', texto: 'enciclopedia' }, { id: 'filtros', texto: 'filtros' },
+    { id: 'leyenda', texto: 'leyenda' }, { id: 'pantalla', texto: 'pantallaCompleta' },
+    { id: 'tema', texto: 'tema' }, { id: 'acerca', texto: 'acerca' }
   ];
   private serialArticulo = 0;
   private readonly temas = ['auto', 'claro', 'oscuro'];
@@ -108,10 +109,11 @@ export class App {
     return [...new Set(this.atlas()?.mapa.nodos.filter(n => n.ruta === id).map(n => n.entidad))];
   }
   estaEnMapa(ref: Referencia): boolean {
-    return ref.clase !== 'entidades' || !!(
-      this.atlas()?.mapa.nodos.some(n => n.entidad === ref.id) ||
-      this.atlas()?.mapa.aristas.some(a => a.nota === ref.id)
-    );
+    const mapa = this.atlas()?.mapa;
+    if (!mapa) return false;
+    if (ref.clase === 'entidades') return mapa.nodos.some(n => n.entidad === ref.id);
+    if (ref.clase === 'relaciones') return mapa.aristas.some(a => a.id === ref.id);
+    return mapa.zonas.some(z => z.id === ref.id);
   }
   campo(item: Entidad['propiedades'][number]): string {
     return item.id === 'masa-molar' ? this.t('masaMolar') :
@@ -130,6 +132,11 @@ export class App {
   }
 
   accion(id: string): void {
+    if (id === 'leyenda') {
+      if (this.vista() !== 'mapa') this.elegir(this.seleccion());
+      this.leyendaVisible.update(visible => !visible);
+      return;
+    }
     if (id === 'libro') {
       this.abrirLectura(this.seleccion());
       return;
@@ -216,6 +223,7 @@ export class App {
     if (this.panel()) this.panel.set(null);
     else if (this.vista() === 'enciclopedia') this.elegir(this.seleccion());
     else if (this.seleccion()) this.elegir(null);
+    else if (this.leyendaVisible()) this.leyendaVisible.set(false);
     else if (this.zona()) this.resaltar(null);
   }
 }

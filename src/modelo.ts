@@ -54,8 +54,6 @@ export interface Zona {
   y: number;
   ancho: number;
   alto: number;
-  notaX: number;
-  notaY: number;
 }
 
 export interface Nodo {
@@ -65,14 +63,14 @@ export interface Nodo {
   x: number;
   y: number;
   ancho: number;
+  alto: number;
 }
 
 export interface Arista {
   id: string;
   ruta: string;
-  segmentos: { d: string; fin: boolean }[];
+  segmentos: { d: string }[];
   etiqueta: [number, number];
-  nota: string | null;
 }
 
 export interface Atlas {
@@ -81,7 +79,7 @@ export interface Atlas {
   entidades: Record<string, Entidad>;
   relaciones: Record<string, Reaccion>;
   rutas: Record<string, { id: string; color: string; fuentes: string[] }>;
-  mapa: { ancho: number; alto: number; zonas: Zona[]; nodos: Nodo[]; aristas: Arista[] };
+  mapa: { ancho: number; alto: number; lamina: { vista: string; detalle: string; fuente: string }; zonas: Zona[]; nodos: Nodo[]; aristas: Arista[] };
 }
 
 export const clases: Clase[] = ['entidades', 'relaciones', 'rutas'];
