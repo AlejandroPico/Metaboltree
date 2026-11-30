@@ -92,6 +92,9 @@ def validate(catalog, sources, map_data):
         require(edge["segmentos"] and any(s["fin"] for s in edge["segmentos"])
                 and all(re.fullmatch(r"[MLHVQCZ0-9 .,-]+", s["d"]) for s in edge["segmentos"]),
                 f"Mapa: trazado inválido {key}")
+        require(edge["nota"] is None or edge["nota"] in {
+            p["entidad"] for side in ("sustratos", "productos") for p in reactions[key][side]
+        }, f"Mapa: anotación ajena a la reacción {key}")
         edge_ids.add(key)
     require(edge_ids == reactions.keys(), "Hay relaciones del primer atlas sin trazado")
 

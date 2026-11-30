@@ -438,10 +438,10 @@
         }
       ],
       "etiqueta": [
-        640,
-        799
+        730,
+        796
       ],
-      "nota": "CO₂"
+      "nota": "dioxido-de-carbono"
     },
     {
       "id": "citrato-sintasa",
@@ -595,7 +595,7 @@
         954,
         115
       ],
-      "nota": "CO₂"
+      "nota": "dioxido-de-carbono"
     },
     {
       "id": "calvin-fosfoglicerato-quinasa",
@@ -610,7 +610,7 @@
         1130,
         165
       ],
-      "nota": "ATP"
+      "nota": "atp"
     },
     {
       "id": "calvin-gap-deshidrogenasa",
@@ -625,7 +625,7 @@
         1202,
         274
       ],
-      "nota": "NADPH"
+      "nota": "nadph"
     },
     {
       "id": "regeneracion-pentosas",
@@ -655,7 +655,7 @@
         779,
         199
       ],
-      "nota": "ATP"
+      "nota": "atp"
     }
   ]
 }

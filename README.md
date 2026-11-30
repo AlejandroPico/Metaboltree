@@ -6,10 +6,10 @@ Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones
 
 - Node.js 24 LTS compatible con Angular 22.3.
 - Python 3.15.2 para validar y compilar el contenido.
-- Ejecutar `npm install` al preparar el entorno y `npm start` para abrir el visor.
+- Ejecutar `npm ci` al preparar el entorno y `npm start` para abrir el visor.
 - Ejecutar `npm run check` para comprobar el catálogo y `npm run build` para compilar la web.
 
-El despliegue de proyecto en GitHub Pages usa la base `/Metaboltree/`. Para configurar la publicación por primera vez, la fuente de Pages debe ser GitHub Actions.
+El [visor publicado](https://alejandropico.github.io/Metaboltree/) se despliega desde `main`. El despliegue de proyecto en GitHub Pages usa la base `/Metaboltree/`. Para configurar la publicación por primera vez, la fuente de Pages debe ser GitHub Actions.
 
 ## Puntos de entrada
 

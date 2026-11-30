@@ -52,7 +52,11 @@ export class Mapa {
     const nodo = atlas.nodos.find(n => n.entidad === ref.id && n.ruta === this.zona())
       ?? atlas.nodos.find(n => n.entidad === ref.id);
     const arista = atlas.aristas.find(a => a.id === ref.id);
-    if (ref.clase === 'entidades' && nodo) this.centrarPunto(nodo.x, nodo.y, 1.8);
+    if (ref.clase === 'entidades') {
+      const anotacion = atlas.aristas.find(a => a.nota === ref.id);
+      if (nodo) this.centrarPunto(nodo.x, nodo.y, 1.8);
+      else if (anotacion) this.centrarPunto(...anotacion.etiqueta, 1.8);
+    }
     if (ref.clase === 'relaciones' && arista) this.centrarPunto(...arista.etiqueta, 1.6);
   }
 

@@ -3,10 +3,10 @@
     <img src="favicon.svg" width="44" height="44" alt="">
     <h1>Metaboltree</h1>
     @if (fallo()) {
-      <p>No se ha podido cargar el atlas.</p>
-      <button class="accion" (click)="cargar()">Reintentar</button>
+      <p>{{ arranque.error }}</p>
+      <button class="accion" (click)="cargar()">{{ arranque.reintentar }}</button>
     } @else {
-      <p role="status">Cargando el atlas</p>
+      <p role="status">{{ arranque.cargando }}</p>
     }
   </main>
 </ng-template>
@@ -135,7 +135,7 @@
           <aside class="indice-articulo">
             <h2>{{ t('contenido') }}</h2>
             @for (parte of texto.indice; track parte.id) {
-              <button [style.padding-inline-start.px]="(parte.nivel - 2) * 13" (click)="saltar(parte.id)">{{ parte.texto }}</button>
+              <button [style.padding-inline-start.px]="(parte.nivel - 2) * 13" (click)="saltar($index)">{{ parte.texto }}</button>
             }
           </aside>
         }

@@ -17,13 +17,13 @@ Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**.
 | 00.3 | Cerrado | Mantener un registro por molécula y reacción. Resolver todos los IDs, roles y fuentes en el compilador. Agua como caso de ficha estructural. |
 | 00.4 | Cerrado | Visor de cuatro zonas, trazos y entidades seleccionables, zoom, arrastre, búsqueda y ficha. |
 | 00.5 | Cerrado | Enciclopedia navegable por secciones y enlazada a los objetos. Dos artículos piloto y un esquema original. |
-| 00.6 | Revisión | Compilar con el entorno fijado, verificar Actions y confirmar la URL efectiva de Pages. |
+| 00.6 | Cerrado | Compilación y publicación correctas en [Actions](https://github.com/AlejandroPico/Metaboltree/actions/runs/46353966092). Comprobadas selección de reacción, ficha del agua y lectura en [Pages](https://alejandropico.github.io/Metaboltree/). |
 
 ## 01 · Inventario y control de la lámina
 
 | ID | Estado | Entrega y criterio |
 | --- | --- | --- |
-| 01.1 | Pendiente | Identificar edición, procedencia y escala de la lámina principal. Registrar una versión de alta resolución si se localiza. |
+| 01.1 | Revisión | Identificada la lámina Roche, parte 1. Hay [una copia de 13.659 × 9.574 píxeles](https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md). Queda cotejar la edición exacta y el recorte del JPG aportado con el original. |
 | 01.2 | Pendiente | Identificar el libro o documento de la Figura 16.13. Registrar sus categorías y cómo se corresponden con la lámina principal. |
 | 01.3 | Pendiente | Definir coordenadas normalizadas y cuadrícula de sectores de tamaño manejable. Preparar un listado con campos transcrito, cotejado, ilegible y fuera de lámina. |
 | 01.4 | Pendiente | Inventariar símbolos, abreviaturas, flechas, compuestos, etiquetas de enzimas y variantes. Registrar denominadores por zona y tipo de elemento. |

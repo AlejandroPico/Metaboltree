@@ -41,10 +41,20 @@
       <text class="etiqueta-reaccion" [attr.x]="arista.etiqueta[0]" [attr.y]="arista.etiqueta[1]">
         {{ locale().atlas.relaciones[arista.id].etiqueta }}
       </text>
-      @if (arista.nota) {
-        <text class="cofactor-mapa" [attr.x]="arista.etiqueta[0] + 2" [attr.y]="arista.etiqueta[1] + 23">{{ arista.nota }}</text>
-      }
     </g>
+  }
+  @for (arista of atlas().mapa.aristas; track arista.id) {
+    @if (arista.nota; as id) {
+      <text role="button" tabindex="0" class="cofactor-mapa"
+        [class.activo]="seleccion()?.clase === 'entidades' && seleccion()?.id === id"
+        [class.origen]="origenes().has(id)" [class.destino]="destinos().has(id)"
+        [class.atenuada]="filtrada(arista.ruta) && !origenes().has(id) && !destinos().has(id)"
+        [attr.aria-label]="locale().atlas.entidades[id].nombre"
+        [attr.x]="arista.etiqueta[0] + 2" [attr.y]="arista.etiqueta[1] + 23"
+        (click)="elegir($event, {clase: 'entidades', id: id})"
+        (keydown.enter)="elegir($event, {clase: 'entidades', id: id})"
+        (keydown.space)="elegir($event, {clase: 'entidades', id: id})">{{ locale().atlas.entidades[id].etiqueta }}</text>
+    }
   }
   @for (nodo of atlas().mapa.nodos; track nodo.id) {
     <g role="button" tabindex="0" [attr.aria-label]="locale().atlas.entidades[nodo.entidad].nombre"

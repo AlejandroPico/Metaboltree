@@ -43,5 +43,15 @@
     "nombre": "Roche · Biochemical Pathways, parte 1 (lámina reproducida en una presentación de la OPAQ)",
     "url": "https://www.opcw.org/sites/default/files/documents/science-for-diplomats/5%20Chemical%20Action%20on%20Life%20Processes.pdf",
     "consulta": "2026-11-30"
+  },
+  "lamina_roche_archivo": {
+    "nombre": "Roche · Lámina metabólica, archivo en alta resolución",
+    "url": "https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md",
+    "consulta": "2026-11-30"
+  },
+  "lamina_roche_zenodo": {
+    "nombre": "Roche · Póster completo, copia de los originales en Zenodo",
+    "url": "https://zenodo.org/records/4446230",
+    "consulta": "2026-11-30"
   }
 }

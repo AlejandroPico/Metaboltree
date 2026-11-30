@@ -1,5 +1,6 @@
 import { Component, HostListener, computed, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import interfazEs from '../i18n/es/interfaz.json';
 import { Mapa } from './mapa';
 import { iconos } from './iconos';
 import { Articulo, Atlas, Clase, Entidad, Locale, Referencia, clases, datosJson, formulaVisible, normalizar } from './modelo';
@@ -20,6 +21,7 @@ export class App {
   readonly locale = signal<Locale | null>(null);
   readonly idioma = signal('es');
   readonly fallo = signal(false);
+  readonly arranque = interfazEs;
   readonly iconos = iconos;
   readonly clases = clases;
   readonly vista = signal<Vista>('mapa');
@@ -41,7 +43,7 @@ export class App {
   private serialArticulo = 0;
   private readonly temas = ['auto', 'claro', 'oscuro'];
   readonly tema = signal(this.temas.includes(localStorage.getItem('metaboltree-tema') ?? '')
-    ? localStorage.getItem('metaboltree-tema')! : 'auto');
+    ? localStorage.getItem('metaboltree-tema')! : 'claro');
   readonly formulaVisible = formulaVisible;
   readonly entradas = Object.entries;
 
@@ -106,7 +108,10 @@ export class App {
     return [...new Set(this.atlas()?.mapa.nodos.filter(n => n.ruta === id).map(n => n.entidad))];
   }
   estaEnMapa(ref: Referencia): boolean {
-    return ref.clase !== 'entidades' || !!this.atlas()?.mapa.nodos.some(n => n.entidad === ref.id);
+    return ref.clase !== 'entidades' || !!(
+      this.atlas()?.mapa.nodos.some(n => n.entidad === ref.id) ||
+      this.atlas()?.mapa.aristas.some(a => a.nota === ref.id)
+    );
   }
   campo(item: Entidad['propiedades'][number]): string {
     return item.id === 'masa-molar' ? this.t('masaMolar') :
@@ -159,10 +164,13 @@ export class App {
     this.panel.set(null);
     if (ref?.clase === 'rutas') this.resaltar(ref.id);
     this.navegar('mapa', ref);
-    if (ref && centrar) requestAnimationFrame(() => this.mapa()?.centrar(ref));
+    if (ref && (centrar || ref.clase === 'rutas')) requestAnimationFrame(() => this.mapa()?.centrar(ref));
   }
 
-  saltar(id: string): void { document.getElementById(id)?.scrollIntoView({ block: 'start' }); }
+  saltar(posicion: number): void {
+    document.querySelectorAll('.texto-articulo h2, .texto-articulo h3, .texto-articulo h4')
+      .item(posicion)?.scrollIntoView({ block: 'start' });
+  }
 
   irFicha(ref: Referencia): void {
     if (this.vista() === 'enciclopedia') this.abrirLectura(ref);

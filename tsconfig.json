@@ -12,7 +12,8 @@
       "DOM",
       "DOM.Iterable"
     ],
-    "types": []
+    "types": [],
+    "resolveJsonModule": true
   },
   "angularCompilerOptions": {
     "strictTemplates": true

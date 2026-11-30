@@ -10,7 +10,8 @@ El primer mapa incluye el recorrido de glucólisis, dos destinos del piruvato, e
 
 | Material | Función |
 | --- | --- |
-| Rutas metabolicas.jpg, 2048 × 1422 | Lámina principal aportada por Alejandro. Los rótulos coinciden con *Biochemical Pathways*, Roche, parte 1, edición por confirmar. Usar para la geometría y la lectura de símbolos. |
+| Rutas metabolicas.jpg, 2048 × 1422 | Lámina principal aportada por Alejandro. Los rótulos coinciden con *Biochemical Pathways*, Roche, parte 1. Candidata a la 4.ª edición. Cotejar edición y recorte antes de transcribir coordenadas. |
+| [Archivo de la lámina](https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md) y [copia de los PDF originales](https://zenodo.org/records/4446230) | Fuentes de cotejo. El PNG archivado ofrece 13.659 × 9.574 píxeles. |
 | Rutas metabolicas resumen.jpg, 890 × 645 | Figura 16.13 aportada por Alejandro. Orienta agrupación temática, accesibilidad de las zonas y recorrido introductorio. Obra y crédito por documentar. |
 | [Techtree](https://github.com/AlejandroPico/Techtree) | Menú de iconos fijo arriba a la derecha, paneles flotantes, selección, filtros, cámara y navegación. |
 | [Relitree](https://github.com/AlejandroPico/Relitree) | Índice lateral, ficha y lector de enciclopedia enlazados al visor. |
