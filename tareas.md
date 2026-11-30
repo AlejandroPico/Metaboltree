@@ -17,7 +17,7 @@ Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**.
 | 00.3 | Cerrado | Mantener un registro por molécula y reacción. Resolver todos los IDs, roles y fuentes en el compilador. Agua como caso de ficha estructural. |
 | 00.4 | Cerrado | Visor de cuatro zonas, trazos y entidades seleccionables, zoom, arrastre, búsqueda y ficha. |
 | 00.5 | Cerrado | Enciclopedia navegable por secciones y enlazada a los objetos. Dos artículos piloto y un esquema original. |
-| 00.6 | Cerrado | Compilación y publicación correctas en [Actions](https://github.com/AlejandroPico/Metaboltree/actions/runs/46353966092). Comprobadas selección de reacción, ficha del agua y lectura en [Pages](https://alejandropico.github.io/Metaboltree/). |
+| 00.6 | Cerrado | Compilación y publicación correctas en [Actions](https://github.com/AlejandroPico/Metaboltree/actions/runs/46353966092). Comprobadas selección de reacción, ficha del agua y lectura en [Pages](https://alejandropico.github.io/Metaboltree/). Los datos generados se publican bajo rutas con hash para emparejar la web con su catálogo. |
 
 ## 01 · Inventario y control de la lámina
 

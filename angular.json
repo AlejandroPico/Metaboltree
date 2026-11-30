@@ -23,7 +23,10 @@
               {
                 "glob": "**/*",
                 "input": ".generado",
-                "output": "/data"
+                "output": "/data",
+                "ignore": [
+                  "version.json"
+                ]
               }
             ],
             "styles": [

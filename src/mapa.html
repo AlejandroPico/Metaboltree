@@ -45,15 +45,17 @@
   }
   @for (arista of atlas().mapa.aristas; track arista.id) {
     @if (arista.nota; as id) {
+      @if (locale().atlas.entidades[id]; as ficha) {
       <text role="button" tabindex="0" class="cofactor-mapa"
         [class.activo]="seleccion()?.clase === 'entidades' && seleccion()?.id === id"
         [class.origen]="origenes().has(id)" [class.destino]="destinos().has(id)"
         [class.atenuada]="filtrada(arista.ruta) && !origenes().has(id) && !destinos().has(id)"
-        [attr.aria-label]="locale().atlas.entidades[id].nombre"
+        [attr.aria-label]="ficha.nombre"
         [attr.x]="arista.etiqueta[0] + 2" [attr.y]="arista.etiqueta[1] + 23"
         (click)="elegir($event, {clase: 'entidades', id: id})"
         (keydown.enter)="elegir($event, {clase: 'entidades', id: id})"
-        (keydown.space)="elegir($event, {clase: 'entidades', id: id})">{{ locale().atlas.entidades[id].etiqueta }}</text>
+        (keydown.space)="elegir($event, {clase: 'entidades', id: id})">{{ ficha.etiqueta }}</text>
+      }
     }
   }
   @for (nodo of atlas().mapa.nodos; track nodo.id) {

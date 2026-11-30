@@ -1,3 +1,5 @@
+import contenido from '../.generado/version.json';
+
 export type Clase = 'entidades' | 'relaciones' | 'rutas';
 export type Referencia = { clase: Clase; id: string };
 export type Fuente = { nombre: string; url: string; consulta: string };
@@ -90,7 +92,7 @@ export const formulaVisible = (value: string) =>
   value.replace(/\d/g, digit => '₀₁₂₃₄₅₆₇₈₉'[Number(digit)]).replace('+', '⁺');
 
 export async function datosJson<T>(path: string): Promise<T> {
-  const response = await fetch(new URL('data/' + path, document.baseURI));
+  const response = await fetch(new URL('data/' + contenido.revision + '/' + path, document.baseURI));
   if (!response.ok) throw new Error(path + ' · ' + response.status);
   return response.json() as Promise<T>;
 }

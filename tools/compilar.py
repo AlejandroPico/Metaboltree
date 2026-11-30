@@ -1,6 +1,7 @@
 """Valida las fuentes versionadas y prepara el contenido estático del atlas."""
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -200,11 +201,21 @@ def compile_project(check):
     if not check:
         if OUTPUT.exists():
             shutil.rmtree(OUTPUT)
-        for path, data in built.items():
-            write(path, data)
         media = ROOT / "enciclopedia" / "medios"
+        digest = hashlib.sha256(Path(__file__).read_bytes())
+        digest.update(json.dumps(built, sort_keys=True, ensure_ascii=False).encode())
+        for image in sorted(path for path in media.rglob("*") if path.is_file()):
+            digest.update(image.relative_to(media).as_posix().encode())
+            digest.update(hashlib.sha256(image.read_bytes()).digest())
+        revision = digest.hexdigest()[:16]
+        for path, data in built.items():
+            if path.startswith("articulos/"):
+                data["html"] = data["html"].replace(
+                    'src="data/medios/', f'src="data/{revision}/medios/')
+            write(f"{revision}/{path}", data)
         if media.is_dir():
-            shutil.copytree(media, OUTPUT / "medios")
+            shutil.copytree(media, OUTPUT / revision / "medios")
+        write("version.json", {"revision": revision})
     print(" | ".join(f"{len(catalog[name])} {name}" for name in CATALOGS)
           + f" | {len(atlas['nodos'])} nodos | {len(atlas['aristas'])} trazados"
           + f" | {sum(path.startswith('articulos/') for path in built)} artículos")
