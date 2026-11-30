@@ -16,17 +16,12 @@ export class Mapa {
   readonly elegido = output<Referencia | null>();
   readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
   readonly camara = signal<Caja | null>(null);
-  readonly mostrarDetalle = signal(false);
-  readonly estadoImagen = signal<'cargando' | 'lista' | 'error'>('cargando');
   private readonly aspecto = signal(innerWidth / Math.max(1, innerHeight));
   private readonly punteros = new Map<number, Punto>();
   private arrastrado = false;
 
   readonly ajuste = computed(() => {
-    const {ancho, alto} = this.atlas().mapa;
-    const vistaAncho = Math.max(ancho, alto * this.aspecto());
-    const vistaAlto = vistaAncho / this.aspecto();
-    return {x: (ancho - vistaAncho) / 2, y: (alto - vistaAlto) / 2, ancho: vistaAncho, alto: vistaAlto};
+    return this.encuadre(this.atlas().mapa.apertura, 1.08);
   });
   readonly caja = computed(() => this.camara() ?? this.ajuste());
   readonly viewBox = computed(() => {
@@ -68,28 +63,26 @@ export class Mapa {
     const nodo = mapa.nodos.find(n => n.entidad === ref.id && n.ruta === this.zona())
       ?? mapa.nodos.find(n => n.entidad === ref.id);
     const arista = mapa.aristas.find(a => a.id === ref.id);
-    if (ref.clase === 'entidades' && nodo) this.centrarPunto(nodo.x, nodo.y, 10);
-    if (ref.clase === 'relaciones' && arista) this.centrarPunto(...arista.etiqueta, 10);
+    const anotacion = mapa.anotaciones.find(a => a.entidad === ref.id);
+    if (ref.clase === 'entidades' && nodo) this.centrarPunto(nodo.x, nodo.y, 3.8);
+    else if (ref.clase === 'entidades' && anotacion) this.centrarPunto(anotacion.x, anotacion.y, 3.8);
+    if (ref.clase === 'relaciones' && arista) this.centrarPunto(...arista.etiqueta, 3.8);
   }
 
-  centrarLeyenda(): void {
-    this.centrarZona({id: 'leyenda', x: 472, y: 12, ancho: 522, alto: 178});
+  private encuadre(zona: Caja, margen: number): Caja {
+    const ancho = Math.max(zona.ancho, zona.alto * this.aspecto()) * margen;
+    const alto = ancho / this.aspecto();
+    return {x: zona.x + (zona.ancho - ancho) / 2, y: zona.y + (zona.alto - alto) / 2, ancho, alto};
   }
 
   private centrarZona(zona: Zona): void {
-    const ancho = Math.max(zona.ancho * 1.32, zona.alto * 1.32 * this.aspecto());
-    this.centrarPunto(zona.x + zona.ancho / 2, zona.y + zona.alto / 2, this.ajuste().ancho / ancho);
+    this.camara.set(this.encuadre(zona, 1.22));
   }
 
   private centrarPunto(x: number, y: number, factor: number): void {
     const {ancho, alto} = this.ajuste();
-    this.posicionar({x: x - ancho / (2 * factor), y: y - alto / (2 * factor),
+    this.camara.set({x: x - ancho / (2 * factor), y: y - alto / (2 * factor),
       ancho: ancho / factor, alto: alto / factor});
-  }
-
-  private posicionar(caja: Caja): void {
-    if (this.ajuste().ancho / caja.ancho >= 1.7) this.mostrarDetalle.set(true);
-    this.camara.set(caja);
   }
 
   private zoom(factor: number, anchor?: Punto): void {
@@ -99,7 +92,7 @@ export class Mapa {
     const ratio = ancho / box.ancho;
     const x = anchor?.x ?? box.x + box.ancho / 2;
     const y = anchor?.y ?? box.y + box.alto / 2;
-    this.posicionar({x: x - (x - box.x) * ratio, y: y - (y - box.y) * ratio,
+    this.camara.set({x: x - (x - box.x) * ratio, y: y - (y - box.y) * ratio,
       ancho, alto: box.alto * ratio});
   }
 

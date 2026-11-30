@@ -54,6 +54,7 @@ export interface Zona {
   y: number;
   ancho: number;
   alto: number;
+  rotulo: [number, number];
 }
 
 export interface Nodo {
@@ -64,12 +65,31 @@ export interface Nodo {
   y: number;
   ancho: number;
   alto: number;
+  rotulos: string[];
+}
+
+export type ColorLamina = 'general' | 'plantas' | 'animales' | 'microbios' | 'regulacion';
+export type AnclaSvg = 'start' | 'middle' | 'end';
+export interface EstructuraVectorial {
+  enlaces: {d: string; grueso?: boolean}[];
+  grupos: {x: number; y: number; texto: string; ancla: AnclaSvg}[];
+}
+
+export interface Anotacion {
+  id: string;
+  reaccion: string;
+  entidad: string;
+  x: number;
+  y: number;
+  texto: string;
+  color: ColorLamina;
 }
 
 export interface Arista {
   id: string;
   ruta: string;
-  segmentos: { d: string }[];
+  segmentos: {d: string; color: ColorLamina; discontinuo: boolean; inicio: boolean; fin: boolean}[];
+  enzima: {x: number; y: number; giro: number; ancla: AnclaSvg; lineas: string[]};
   etiqueta: [number, number];
 }
 
@@ -79,7 +99,17 @@ export interface Atlas {
   entidades: Record<string, Entidad>;
   relaciones: Record<string, Reaccion>;
   rutas: Record<string, { id: string; color: string; fuentes: string[] }>;
-  mapa: { ancho: number; alto: number; lamina: { vista: string; detalle: string; fuente: string }; zonas: Zona[]; nodos: Nodo[]; aristas: Arista[] };
+  mapa: {
+    ancho: number;
+    alto: number;
+    apertura: {x: number; y: number; ancho: number; alto: number};
+    lamina: {fuente: string};
+    zonas: Zona[];
+    nodos: Nodo[];
+    aristas: Arista[];
+    anotaciones: Anotacion[];
+    estructuras: Record<string, EstructuraVectorial>;
+  };
 }
 
 export const clases: Clase[] = ['entidades', 'relaciones', 'rutas'];

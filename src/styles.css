@@ -87,13 +87,30 @@ button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke
 .plano-mapa { touch-action: none; user-select: none; cursor: grab; outline-offset: -2px; }
 .plano-mapa:active { cursor: grabbing; }
 .punto-mapa { cursor: pointer; }
-.estado-lamina { position: absolute; top: 48%; inset-inline: 0; text-align: center; color: #39413d; pointer-events: none; }
 .seleccion-zona { fill: #dfeefe24; stroke: #236a9d; stroke-width: 1.5; pointer-events: none; vector-effect: non-scaling-stroke; }
 .molecula-lamina { fill: transparent; stroke: transparent; vector-effect: non-scaling-stroke; }
-.impacto, .realce { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.impacto { stroke: transparent; stroke-width: 5; }
-.realce { stroke: transparent; stroke-width: 2.2; pointer-events: none; vector-effect: non-scaling-stroke; }
-.arista-lamina:hover .realce, .arista-lamina:focus-visible .realce, .arista-lamina.activa .realce { stroke: #2681cb; }
+.impacto { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.impacto { stroke: transparent; stroke-width: 3.5; }
+.trazo-mapa { fill: none; stroke: var(--tinta-lamina, #1e2020); stroke-width: .68; stroke-linecap: round; stroke-linejoin: round; }
+.trazo-mapa.discontinuo { stroke-dasharray: 1.75 1.1; }
+.plantas { --tinta-lamina: #188a52; }
+.animales { --tinta-lamina: #116fae; }
+.microbios { --tinta-lamina: #c9283d; }
+.regulacion { --tinta-lamina: #ad660e; }
+.arista-lamina { --tinta-lamina: #242422; }
+.arista-lamina:hover .trazo-mapa, .arista-lamina:focus-visible .trazo-mapa, .arista-lamina.activa .trazo-mapa { stroke: #1773b8; stroke-width: 1.15; }
+.nombre-enzima { fill: #185e93; font: 650 3.05px Arial, sans-serif; paint-order: stroke fill; stroke: #fff; stroke-width: .56; }
+.nombre-molecula { fill: #171714; font: 700 3.45px Arial, sans-serif; letter-spacing: .07px; }
+.estructura-molecula { pointer-events: none; }
+.grupo-molecular { fill: #141411; font: 600 10.2px Arial, sans-serif; }
+.enlace-molecular { fill: none; stroke: #171714; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.enlace-grueso { stroke-width: 3; }
+.anotacion-quimica text { fill: var(--tinta-lamina, #242422); font: 620 3px Arial, sans-serif; stroke-width: .55; stroke: #fff; paint-order: stroke fill; }
+.anotacion-quimica:hover text, .anotacion-quimica:focus-visible text, .anotacion-quimica.activo text { text-decoration: underline; }
+.anotacion-quimica.origen text { fill: #aa4814; text-decoration: underline; }
+.anotacion-quimica.destino text { fill: #236a9d; text-decoration: underline; }
+.rotulo-ruta text { fill: #996014; font: 650 4.7px Arial, sans-serif; letter-spacing: .11px; }
+.rotulo-ruta:hover text, .rotulo-ruta:focus-visible text { text-decoration: underline; }
 .nodo-lamina:hover .molecula-lamina, .nodo-lamina:focus-visible .molecula-lamina, .nodo-lamina.activo .molecula-lamina {
   fill: #4196ff26; stroke: #236a9d; stroke-width: 1.65;
 }

@@ -2,7 +2,7 @@
 
 ## Estado a 30 de noviembre de 2026
 
-Versión **0.2.0** en **main**. Lámina completa de la 4.ª edición de Roche visible a pantalla completa. Se han alineado 22 fichas moleculares y 19 flechas seleccionables en la glucólisis, la rama a lactato y el ciclo de Krebs. La posición de las demás relaciones del catálogo sigue por cotejar. La ficha del agua y los dos artículos piloto están disponibles.
+Versión **0.3.0** en **main**. Primer lote del visor vectorial, con 22 dibujos moleculares, 19 reacciones y 24 anotaciones seleccionables. La lámina está registrada como referencia editorial. El visor carga exclusivamente las piezas dibujadas.
 
 Siguiente lote **01.4–01.5**. Inventariar y cotejar casilla por casilla en C5–E6 y F5–G6. Cada sublote debe anotar los elementos visibles, su evidencia y el recuento de interacciones verificado.
 
@@ -19,7 +19,8 @@ Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**.
 | 00.5 | Cerrado | Enciclopedia navegable por secciones y enlazada a los objetos. Dos artículos piloto y un esquema original. |
 | 00.6 | Cerrado | Compilación y publicación correctas en [Actions](https://github.com/AlejandroPico/Metaboltree/actions/runs/46353966092). Comprobadas selección de reacción, ficha del agua y lectura en [Pages](https://alejandropico.github.io/Metaboltree/). Los datos generados se publican bajo rutas con hash para emparejar la web con su catálogo. |
 
-| 00.7 | Cerrado | Rehacer el visor con la lámina completa, controles de esquina de Techtree, leyenda inferior derecha y primera capa alineada con rótulos y flechas de la referencia. |
+| 00.7 | Sustituido | La versión 0.2.0 mostraba la imagen con áreas de interacción. El mapa vectorial de 0.3.0 la sustituye. |
+| 00.8 | Cerrado | Dibujo propio de estructuras, enlaces, rotulación y flechas. Las capas visuales y los objetos seleccionables se generan a partir de los mismos datos. |
 
 ## 01 · Inventario y control de la lámina
 
@@ -27,9 +28,9 @@ Estados **pendiente**, **en curso**, **revisión**, **cerrado** y **bloqueado**.
 | --- | --- | --- |
 | 01.1 | Cerrado | Contrastada la 4.ª edición en la copia archivada de 13.659 × 9.574. El recorte adjunto omite la cartela y parte de la leyenda. La copia íntegra conserva cartela, leyenda y retícula. |
 | 01.2 | Cerrado | La figura resumen queda excluida de toda decisión visual por instrucción de Alejandro. |
-| 01.3 | Cerrado | Registrados los 120 sectores de la retícula editorial A–L por 1–10 en mols/mapa/cobertura.json. El estado de un sector mide interacción cotejada, con la lámina completa siempre visible. |
+| 01.3 | Cerrado | Registrados los 120 sectores de la retícula editorial A–L por 1–10 en mols/mapa/cobertura.json. El estado de un sector mide dibujo e interacción cotejados. |
 | 01.4 | Pendiente | Inventariar símbolos, abreviaturas, flechas, compuestos, etiquetas de enzimas y variantes. Registrar denominadores por zona y tipo de elemento. |
-| 01.5 | En curso | Primer lote de 22 entidades y 19 trazos entre glucólisis, lactato y Krebs. Revisar el resto de rótulos, flechas, enlaces entre celdas y discrepancias antes de cerrar cada sector. |
+| 01.5 | En curso | Primer lote vectorial de 22 estructuras y 19 reacciones. Inventariar el resto de rótulos, cruces, trazos y enlaces antes de cerrar cada sector. |
 
 ## 02 · Metabolismo central y correspondencia gráfica
 
@@ -101,3 +102,4 @@ Cada lote editorial tendrá ID del artículo, responsable, idioma, borrador, rev
 | --- | --- | --- |
 | 2026-11-30 | 0.1.0 | Primer visor, catálogo, locales, enciclopedia piloto, flujo de compilación y plan de transcripción. |
 | 2026-11-30 | 0.2.0 | Lámina íntegra, visor a pantalla completa, menú en la esquina superior derecha, leyenda opcional y primera capa de interacción verificada sobre el original. |
+| 2026-11-30 | 0.3.0 | Sustitución de la fotografía por un primer lote de SVG propios, con elementos enlazados al catálogo y a la enciclopedia. |

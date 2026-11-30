@@ -76,11 +76,22 @@ def validate(catalog, sources, map_data):
                         participant["coeficiente"] > 0, f"{key}: participante inválido")
 
     poster = map_data["lamina"]
-    require(poster["fuente"] in sources and
-            all(urlsplit(poster[key]).scheme == "https" and urlsplit(poster[key]).netloc
-                for key in ("vista", "detalle")) and
+    require(poster["fuente"] in sources and set(poster) ==
+            {"fuente", "anchoPx", "altoPx", "sha256"} and
             re.fullmatch(r"[a-f0-9]{64}", poster["sha256"]),
-            "Mapa: referencia de lámina inválida")
+            "Mapa: guardar únicamente datos de procedencia de la lámina")
+    colores = {"general", "plantas", "animales", "microbios", "regulacion"}
+    anclas = {"start", "middle", "end"}
+    trazado = re.compile(r"[MLHVQCZ0-9 .,-]+")
+    formas = map_data["estructuras"]
+    require(formas.keys() == {n["entidad"] for n in map_data["nodos"]},
+            "Mapa: cada compuesto con posición requiere una estructura vectorial")
+    for ident, forma in formas.items():
+        require(forma["enlaces"] and forma["grupos"] and
+                all(trazado.fullmatch(b["d"]) for b in forma["enlaces"]) and
+                all(g["texto"] and g["ancla"] in anclas and
+                    0 <= g["x"] <= 80 and 0 <= g["y"] <= 98 for g in forma["grupos"]),
+                f"Mapa: estructura vectorial inválida {ident}")
     zone_ids = [zone["id"] for zone in map_data["zonas"]]
     require(len(zone_ids) == len(set(zone_ids)) and set(zone_ids) <= routes.keys(),
             "Mapa: zonas desconocidas o repetidas")
@@ -89,7 +100,8 @@ def validate(catalog, sources, map_data):
         require(node["id"] not in node_ids and node["entidad"] in entities
                 and node["ruta"] in zone_ids, f"Mapa: nodo inválido {node['id']}")
         require(0 < node["x"] < map_data["ancho"] and 0 < node["y"] < map_data["alto"]
-                and node["ancho"] > 0 and node["alto"] > 0,
+                and node["ancho"] > 0 and node["alto"] > len(node["rotulos"]) * 3.25 + 1
+                and all(node["rotulos"]),
                 f"Mapa: posición inválida {node['id']}")
         node_ids.add(node["id"])
     edge_ids = set()
@@ -98,12 +110,22 @@ def validate(catalog, sources, map_data):
         require(key not in edge_ids and key in reactions and edge["ruta"] == reactions[key]["ruta"],
                 f"Mapa: arista inválida {key}")
         require(edge["ruta"] in zone_ids and edge["segmentos"] and
-                all(re.fullmatch(r"[MLHVQCZ0-9 .,-]+", s["d"]) for s in edge["segmentos"]),
+                all(trazado.fullmatch(s["d"]) and s["color"] in colores
+                    and all(type(s[k]) is bool for k in ("inicio", "fin", "discontinuo"))
+                    for s in edge["segmentos"]),
                 f"Mapa: trazado inválido {key}")
         require(0 < edge["etiqueta"][0] < map_data["ancho"] and
                 0 < edge["etiqueta"][1] < map_data["alto"],
                 f"Mapa: punto de enfoque fuera de lámina {key}")
+        require(edge["enzima"]["ancla"] in anclas and all(edge["enzima"]["lineas"]),
+                f"Mapa: rótulo de enzima inválido {key}")
         edge_ids.add(key)
+
+    notes = map_data["anotaciones"]
+    require(len({n["id"] for n in notes}) == len(notes) and all(
+        n["entidad"] in entities and n["reaccion"] in edge_ids and n["color"] in colores
+        and n["texto"] and 0 < n["x"] < map_data["ancho"] and 0 < n["y"] < map_data["alto"]
+        for n in notes), "Mapa: anotaciones con IDs o posiciones inválidos")
 
     cobertura = read(ROOT / "mols" / "mapa" / "cobertura.json")
     grid = cobertura["rejilla"]
@@ -179,6 +201,7 @@ def compile_project(check):
     sources = read(ROOT / "mols" / "fuentes.json")
     catalog = {name: records(name) for name in CATALOGS}
     atlas = read(ROOT / "mols" / "mapa" / "atlas.json")
+    atlas["estructuras"] = read(ROOT / "mols" / "mapa" / "estructuras.json")
     validate(catalog, sources, atlas)
 
     locales = {}

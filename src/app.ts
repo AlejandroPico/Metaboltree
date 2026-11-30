@@ -111,7 +111,7 @@ export class App {
   estaEnMapa(ref: Referencia): boolean {
     const mapa = this.atlas()?.mapa;
     if (!mapa) return false;
-    if (ref.clase === 'entidades') return mapa.nodos.some(n => n.entidad === ref.id);
+    if (ref.clase === 'entidades') return mapa.nodos.some(n => n.entidad === ref.id) || mapa.anotaciones.some(a => a.entidad === ref.id);
     if (ref.clase === 'relaciones') return mapa.aristas.some(a => a.id === ref.id);
     return mapa.zonas.some(z => z.id === ref.id);
   }

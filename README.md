@@ -1,6 +1,6 @@
 # Metaboltree
 
-Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones y ciclos. La versión 0.2.0 muestra la lámina completa de Roche a pantalla completa. La primera capa seleccionable sigue las posiciones originales de la glucólisis, la rama a lactato y la mayor parte del ciclo de Krebs.
+Atlas interactivo de rutas metabólicas y enciclopedia de moléculas, reacciones y ciclos. La versión 0.3.0 publica un primer lote de reconstrucción vectorial en glucólisis, la rama a lactato y Krebs.
 
 ## Ejecutar
 
@@ -19,4 +19,4 @@ El [visor publicado](https://alejandropico.github.io/Metaboltree/) se despliega 
 - [i18n](i18n) contiene el español de referencia y admite nuevos locales.
 - [enciclopedia](enciclopedia) contiene el texto y las figuras de los artículos.
 
-La base visual se carga desde [la copia de archivo del póster de Gerhard Michal](https://github.com/usnish/biochemical-pathways-poster/blob/master/README.md). El visor escala la copia íntegra y carga el detalle de 13.659 × 9.574 al ampliar. Las capas de selección conservan sus coordenadas en mols/mapa. La figura resumen queda excluida del diseño visual.
+El visor dibuja en SVG estructuras químicas, rótulos, curvas, puntas de flecha y anotaciones. Al seleccionar una molécula, un elemento de reacción o un cofactor se abre su ficha. La lámina de Roche se utiliza como referencia editorial de posiciones y convenciones. El mapa se amplía por sectores.

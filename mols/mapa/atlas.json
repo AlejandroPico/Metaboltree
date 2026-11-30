@@ -3,8 +3,6 @@
   "ancho": 2048,
   "alto": 1435.504,
   "lamina": {
-    "vista": "https://raw.githubusercontent.com/usnish/biochemical-pathways-poster/05340af6eb7e456e1024673fba4110e541e6ddd9/poster_thumb.jpg",
-    "detalle": "https://raw.githubusercontent.com/usnish/biochemical-pathways-poster/05340af6eb7e456e1024673fba4110e541e6ddd9/prebuilt_hires.png",
     "fuente": "lamina_roche_archivo",
     "anchoPx": 13659,
     "altoPx": 9574,
@@ -16,21 +14,33 @@
       "x": 317,
       "y": 673,
       "ancho": 447,
-      "alto": 146
+      "alto": 146,
+      "rotulo": [
+        565,
+        727
+      ]
     },
     {
       "id": "piruvato",
       "x": 720,
       "y": 675,
       "ancho": 190,
-      "alto": 168
+      "alto": 168,
+      "rotulo": [
+        752,
+        821
+      ]
     },
     {
       "id": "krebs",
       "x": 901,
       "y": 590,
       "ancho": 266,
-      "alto": 251
+      "alto": 251,
+      "rotulo": [
+        1045,
+        839
+      ]
     }
   ],
   "nodos": [
@@ -41,7 +51,10 @@
       "x": 348.8,
       "y": 803.5,
       "ancho": 21.666666666666668,
-      "alto": 27.666666666666668
+      "alto": 27.666666666666668,
+      "rotulos": [
+        "D-GLUCOSE"
+      ]
     },
     {
       "id": "glucosa-6-fosfato",
@@ -50,7 +63,11 @@
       "x": 347.8,
       "y": 704,
       "ancho": 21.666666666666668,
-      "alto": 26
+      "alto": 26,
+      "rotulos": [
+        "α-D-",
+        "GLUCOSE 6-P"
+      ]
     },
     {
       "id": "fructosa-6-fosfato",
@@ -59,7 +76,11 @@
       "x": 402.8,
       "y": 703.7,
       "ancho": 30.333333333333332,
-      "alto": 27.333333333333332
+      "alto": 27.333333333333332,
+      "rotulos": [
+        "β-D-",
+        "FRUCTOSE 6-P"
+      ]
     },
     {
       "id": "fructosa-16-bisfosfato",
@@ -68,7 +89,11 @@
       "x": 478.3,
       "y": 704.3,
       "ancho": 26,
-      "alto": 26.666666666666668
+      "alto": 26.666666666666668,
+      "rotulos": [
+        "β-D-",
+        "FRUCTOSE 1,6-P₂"
+      ]
     },
     {
       "id": "gliceraldehido-3-fosfato",
@@ -77,7 +102,11 @@
       "x": 518.5,
       "y": 700.8,
       "ancho": 21.666666666666668,
-      "alto": 29
+      "alto": 29,
+      "rotulos": [
+        "D-GLYCERAL-",
+        "DEHYDE 3-P"
+      ]
     },
     {
       "id": "dihidroxiacetona-fosfato",
@@ -86,7 +115,12 @@
       "x": 519.7,
       "y": 751,
       "ancho": 22.666666666666668,
-      "alto": 24
+      "alto": 24,
+      "rotulos": [
+        "GLYCERONE-P",
+        "(DIHYDROXY-",
+        "ACETONE-P)"
+      ]
     },
     {
       "id": "13-bisfosfoglicerato",
@@ -95,7 +129,11 @@
       "x": 576,
       "y": 704.3,
       "ancho": 22,
-      "alto": 22.666666666666668
+      "alto": 22.666666666666668,
+      "rotulos": [
+        "1,3-D-P₂-",
+        "GLYCERATE"
+      ]
     },
     {
       "id": "3-fosfoglicerato",
@@ -104,7 +142,11 @@
       "x": 623,
       "y": 704.8,
       "ancho": 18.666666666666668,
-      "alto": 22.333333333333332
+      "alto": 22.333333333333332,
+      "rotulos": [
+        "3-P-D-",
+        "GLYCERATE"
+      ]
     },
     {
       "id": "2-fosfoglicerato",
@@ -113,7 +155,11 @@
       "x": 665.8,
       "y": 704.2,
       "ancho": 17.666666666666668,
-      "alto": 23.666666666666668
+      "alto": 23.666666666666668,
+      "rotulos": [
+        "2-P-D-",
+        "GLYCERATE"
+      ]
     },
     {
       "id": "fosfoenolpiruvato",
@@ -122,7 +168,11 @@
       "x": 705.3,
       "y": 703,
       "ancho": 17.333333333333332,
-      "alto": 21.333333333333332
+      "alto": 21.333333333333332,
+      "rotulos": [
+        "P-ENOL-",
+        "PYRUVATE"
+      ]
     },
     {
       "id": "piruvato",
@@ -131,7 +181,10 @@
       "x": 745.7,
       "y": 705.7,
       "ancho": 23.333333333333332,
-      "alto": 18.666666666666668
+      "alto": 18.666666666666668,
+      "rotulos": [
+        "PYRUVATE"
+      ]
     },
     {
       "id": "lactato",
@@ -140,7 +193,10 @@
       "x": 757.3,
       "y": 793.3,
       "ancho": 24,
-      "alto": 24
+      "alto": 24,
+      "rotulos": [
+        "L-LACTATE"
+      ]
     },
     {
       "id": "acetil-coa",
@@ -149,7 +205,10 @@
       "x": 921.8,
       "y": 707,
       "ancho": 23.666666666666668,
-      "alto": 20.666666666666668
+      "alto": 20.666666666666668,
+      "rotulos": [
+        "ACETYL-CoA"
+      ]
     },
     {
       "id": "oxalacetato",
@@ -158,7 +217,10 @@
       "x": 967.7,
       "y": 675.7,
       "ancho": 30,
-      "alto": 22
+      "alto": 22,
+      "rotulos": [
+        "OXALOACETATE"
+      ]
     },
     {
       "id": "citrato",
@@ -167,7 +229,10 @@
       "x": 968.7,
       "y": 755.2,
       "ancho": 18.666666666666668,
-      "alto": 22.333333333333332
+      "alto": 22.333333333333332,
+      "rotulos": [
+        "CITRATE"
+      ]
     },
     {
       "id": "cis-aconitato",
@@ -176,7 +241,11 @@
       "x": 987.3,
       "y": 806.8,
       "ancho": 22.666666666666668,
-      "alto": 18.333333333333332
+      "alto": 18.333333333333332,
+      "rotulos": [
+        "cis-",
+        "ACONITATE"
+      ]
     },
     {
       "id": "isocitrato",
@@ -185,7 +254,11 @@
       "x": 1045,
       "y": 813.8,
       "ancho": 26,
-      "alto": 27.666666666666668
+      "alto": 27.666666666666668,
+      "rotulos": [
+        "threo-Ds-",
+        "ISOCITRATE"
+      ]
     },
     {
       "id": "2-oxoglutarato",
@@ -194,7 +267,11 @@
       "x": 1139.5,
       "y": 778.7,
       "ancho": 24.333333333333332,
-      "alto": 31.333333333333332
+      "alto": 31.333333333333332,
+      "rotulos": [
+        "2-OXO-",
+        "GLUTARATE"
+      ]
     },
     {
       "id": "succinil-coa",
@@ -203,7 +280,11 @@
       "x": 1114,
       "y": 623.7,
       "ancho": 19.333333333333332,
-      "alto": 22.666666666666668
+      "alto": 22.666666666666668,
+      "rotulos": [
+        "SUCCINYL-",
+        "CoA"
+      ]
     },
     {
       "id": "succinato",
@@ -212,7 +293,10 @@
       "x": 1070.7,
       "y": 611.7,
       "ancho": 25.333333333333332,
-      "alto": 21.333333333333332
+      "alto": 21.333333333333332,
+      "rotulos": [
+        "SUCCINATE"
+      ]
     },
     {
       "id": "fumarato",
@@ -221,7 +305,10 @@
       "x": 1029,
       "y": 613,
       "ancho": 18.666666666666668,
-      "alto": 20
+      "alto": 20,
+      "rotulos": [
+        "FUMARATE"
+      ]
     },
     {
       "id": "malato",
@@ -230,7 +317,11 @@
       "x": 993,
       "y": 628.5,
       "ancho": 20.666666666666668,
-      "alto": 23.666666666666668
+      "alto": 23.666666666666668,
+      "rotulos": [
+        "S(=L)-",
+        "MALATE"
+      ]
     }
   ],
   "aristas": [
@@ -239,250 +330,801 @@
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M347.7 788.7 L347.7 720.3"
+          "d": "M347.7 788.7 L347.7 720.3",
+          "color": "general",
+          "discontinuo": false,
+          "inicio": false,
+          "fin": true
+        },
+        {
+          "d": "M348 773 C341 772 338 770 338 763 C338 756 342 752 348 751",
+          "color": "animales",
+          "discontinuo": false,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         347.7,
         754.5
-      ]
+      ],
+      "enzima": {
+        "x": 338,
+        "y": 762,
+        "giro": 0,
+        "ancla": "end",
+        "lineas": [
+          "HEXOKINASE",
+          "GLUCOKINASE"
+        ]
+      }
     },
     {
       "id": "fosfoglucosa-isomerasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M359 707.3 L386.3 707.3"
+          "d": "M359 707.3 L386.3 707.3",
+          "color": "general",
+          "discontinuo": false,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         372.7,
         707.3
-      ]
+      ],
+      "enzima": {
+        "x": 374,
+        "y": 711,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "GLUCOSE-6-P",
+          "ISOMERASE"
+        ]
+      }
     },
     {
       "id": "fosfofructoquinasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M422 710.7 L464 710.7"
+          "d": "M422 710.7 L464 710.7",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
+        },
+        {
+          "d": "M455 697 C456 699 456 704 453 707",
+          "color": "animales",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         443,
         710.7
-      ]
+      ],
+      "enzima": {
+        "x": 439,
+        "y": 716,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "FRUCTOSE-6-P",
+          "1-KINASE"
+        ]
+      }
     },
     {
       "id": "triosa-fosfato-isomerasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M519.7 737 L519.7 717.3"
+          "d": "M519.7 737 L519.7 717.3",
+          "color": "general",
+          "discontinuo": false,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         519.7,
         727.2
-      ]
+      ],
+      "enzima": {
+        "x": 522,
+        "y": 728,
+        "giro": 0,
+        "ancla": "start",
+        "lineas": [
+          "TRIOSE-P",
+          "ISOMERASE"
+        ]
+      }
     },
     {
       "id": "gap-deshidrogenasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M530.7 707 L565.7 707"
+          "d": "M530.7 707 L565.7 707",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
+        },
+        {
+          "d": "M543 696 C541 701 542 703 544 706",
+          "color": "plantas",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
+        },
+        {
+          "d": "M555 707 C555 711 555 714 552 716",
+          "color": "microbios",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         548.2,
         707
-      ]
+      ],
+      "enzima": {
+        "x": 549,
+        "y": 712,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "GLYCERALDEHYDE-3-P",
+          "DEHYDROGENASE"
+        ]
+      }
     },
     {
       "id": "fosfoglicerato-quinasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M584.7 707 L615 707"
+          "d": "M584.7 707 L615 707",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         599.8,
         707
-      ]
+      ],
+      "enzima": {
+        "x": 600,
+        "y": 712,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "3-PHOSPHO-",
+          "GLYCERATE KINASE"
+        ]
+      }
     },
     {
       "id": "fosfoglicerato-mutasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M631.3 707 L658.7 707"
+          "d": "M631.3 707 L658.7 707",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         645,
         707
-      ]
+      ],
+      "enzima": {
+        "x": 645,
+        "y": 702,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "PHOSPHO-",
+          "GLYCERATE MUTASE"
+        ]
+      }
     },
     {
       "id": "enolasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M674.7 707.3 L695.7 707.3"
+          "d": "M674.7 707.3 L695.7 707.3",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         685.2,
         707.3
-      ]
+      ],
+      "enzima": {
+        "x": 687,
+        "y": 714,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "ENOLASE"
+        ]
+      }
     },
     {
       "id": "piruvato-quinasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M711.3 707.3 L732.7 707.3"
+          "d": "M711.3 707.3 L732.7 707.3",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         722,
         707.3
-      ]
+      ],
+      "enzima": {
+        "x": 726,
+        "y": 701,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "PYRUVATE",
+          "KINASE"
+        ]
+      }
     },
     {
       "id": "aldolasa",
       "ruta": "glucolisis",
       "segmentos": [
         {
-          "d": "M492.7 706.7 L511 706.7"
+          "d": "M492.7 706.7 L511 706.7",
+          "color": "general",
+          "discontinuo": false,
+          "inicio": true,
+          "fin": true
         },
         {
-          "d": "M492.7 707.3 C501 707.3 501 713 501 721.7 L501 747 C501 754.3 504.3 753.7 510.3 753.7"
+          "d": "M492.7 707.3 C501 707.3 501 713 501 721.7 L501 747 C501 754.3 504.3 753.7 510.3 753.7",
+          "color": "general",
+          "discontinuo": false,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         500.7,
         707.3
-      ]
+      ],
+      "enzima": {
+        "x": 501,
+        "y": 702,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "FRUCTOSE BIS-",
+          "PHOSPHATE",
+          "ALDOLASE"
+        ]
+      }
     },
     {
       "id": "lactato-deshidrogenasa",
       "ruta": "piruvato",
       "segmentos": [
         {
-          "d": "M757 715 L757 781.7"
+          "d": "M757 715 L757 781.7",
+          "color": "general",
+          "discontinuo": false,
+          "inicio": true,
+          "fin": true
+        },
+        {
+          "d": "M756.9 722 C756 742 756 763 757 781",
+          "color": "microbios",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         757,
         748.3
-      ]
+      ],
+      "enzima": {
+        "x": 761,
+        "y": 761,
+        "giro": 0,
+        "ancla": "start",
+        "lineas": [
+          "LACTATE",
+          "DEHYDROGENASE"
+        ]
+      }
     },
     {
       "id": "citrato-sintasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M937 706.3 L959 706.3 C961.7 708 960 732.3 962 743.7"
+          "d": "M937 706.3 L959 706.3 C961.7 708 960 732.3 962 743.7",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
+        },
+        {
+          "d": "M968 689 C959 692 959 703 960.5 706 L936 706",
+          "color": "microbios",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         959,
         710.3
-      ]
+      ],
+      "enzima": {
+        "x": 946,
+        "y": 713,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "CITRATE",
+          "SYNTHASE"
+        ]
+      }
     },
     {
       "id": "aconitasa-deshidratacion",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M966.7 763.7 C968 774.3 974.7 783.3 986 797.3"
+          "d": "M966.7 763.7 C968 774.3 974.7 783.3 986 797.3",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         975,
         783
-      ]
+      ],
+      "enzima": {
+        "x": 981,
+        "y": 791,
+        "giro": 40,
+        "ancla": "end",
+        "lineas": [
+          "ACONITATE",
+          "HYDRATASE"
+        ]
+      }
     },
     {
       "id": "aconitasa-hidratacion",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M999.3 803 C1008.7 805.3 1022.3 810.3 1036 815.7"
+          "d": "M999.3 803 C1008.7 805.3 1022.3 810.3 1036 815.7",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         1016.3,
         808.7
-      ]
+      ],
+      "enzima": {
+        "x": 1019,
+        "y": 814,
+        "giro": 15,
+        "ancla": "middle",
+        "lineas": [
+          "ACONITATE",
+          "HYDRATASE"
+        ]
+      }
     },
     {
       "id": "isocitrato-deshidrogenasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1055.7 821.3 C1087.7 829 1108.3 822.3 1133.3 793.3"
+          "d": "M1055.7 821.3 C1087.7 829 1108.3 822.3 1133.3 793.3",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
+        },
+        {
+          "d": "M1054 815 C1084 819 1102 807 1122 792",
+          "color": "microbios",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         1099.3,
         822.3
-      ]
+      ],
+      "enzima": {
+        "x": 1105,
+        "y": 822,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "ISOCITRATE",
+          "DEHYDROGENASE",
+          "(NAD⁺)"
+        ]
+      }
     },
     {
       "id": "succinil-coa-sintetasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1103.3 622 C1096.3 619 1083 614.3 1077.3 615.3"
+          "d": "M1103.3 622 C1096.3 619 1083 614.3 1077.3 615.3",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
+        },
+        {
+          "d": "M1076 616 C1082 618 1098 626 1105 631",
+          "color": "animales",
+          "discontinuo": true,
+          "inicio": false,
+          "fin": true
         }
       ],
       "etiqueta": [
         1091,
         616.3
-      ]
+      ],
+      "enzima": {
+        "x": 1092,
+        "y": 628,
+        "giro": 0,
+        "ancla": "middle",
+        "lineas": [
+          "SUCCINYL-CoA",
+          "LIGASES"
+        ]
+      }
     },
     {
       "id": "succinato-deshidrogenasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1059.7 610.7 C1053 611.3 1045.7 613.3 1038.7 614.7"
+          "d": "M1059.7 610.7 C1053 611.3 1045.7 613.3 1038.7 614.7",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         1048,
         613
-      ]
+      ],
+      "enzima": {
+        "x": 1049,
+        "y": 608,
+        "giro": -6,
+        "ancla": "middle",
+        "lineas": [
+          "SUCCINATE",
+          "DEHYDROGENASE"
+        ]
+      }
     },
     {
       "id": "fumarasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M1021.7 618.7 C1015.7 621.7 1007 627 1000.7 631.7"
+          "d": "M1021.7 618.7 C1015.7 621.7 1007 627 1000.7 631.7",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         1012.3,
         624
-      ]
+      ],
+      "enzima": {
+        "x": 1008,
+        "y": 620,
+        "giro": -28,
+        "ancla": "middle",
+        "lineas": [
+          "FUMARATE",
+          "HYDRATASE"
+        ]
+      }
     },
     {
       "id": "malato-deshidrogenasa",
       "ruta": "krebs",
       "segmentos": [
         {
-          "d": "M989.7 641 C985.3 648.3 978.3 657.3 971.7 665.3"
+          "d": "M989.7 641 C985.3 648.3 978.3 657.3 971.7 665.3",
+          "color": "general",
+          "discontinuo": true,
+          "inicio": true,
+          "fin": true
         }
       ],
       "etiqueta": [
         980.7,
         653
-      ]
+      ],
+      "enzima": {
+        "x": 976,
+        "y": 651,
+        "giro": -46,
+        "ancla": "middle",
+        "lineas": [
+          "MALATE",
+          "DEHYDROGENASE"
+        ]
+      }
+    }
+  ],
+  "apertura": {
+    "x": 315,
+    "y": 591,
+    "ancho": 865,
+    "alto": 250
+  },
+  "anotaciones": [
+    {
+      "id": "anotacion-1",
+      "reaccion": "hexoquinasa",
+      "entidad": "atp",
+      "texto": "ATP",
+      "x": 338,
+      "y": 776,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-2",
+      "reaccion": "hexoquinasa",
+      "entidad": "adp",
+      "texto": "ADP",
+      "x": 338,
+      "y": 744,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-3",
+      "reaccion": "fosfofructoquinasa",
+      "entidad": "atp",
+      "texto": "ATP",
+      "x": 425,
+      "y": 719,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-4",
+      "reaccion": "fosfofructoquinasa",
+      "entidad": "adp",
+      "texto": "ADP",
+      "x": 455,
+      "y": 719,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-5",
+      "reaccion": "gap-deshidrogenasa",
+      "entidad": "nad",
+      "texto": "NAD⁺",
+      "x": 537,
+      "y": 690,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-6",
+      "reaccion": "gap-deshidrogenasa",
+      "entidad": "nadh",
+      "texto": "NADH+H⁺",
+      "x": 562,
+      "y": 690,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-7",
+      "reaccion": "gap-deshidrogenasa",
+      "entidad": "fosfato",
+      "texto": "Pᵢ",
+      "x": 531,
+      "y": 709,
+      "color": "general"
+    },
+    {
+      "id": "anotacion-8",
+      "reaccion": "fosfoglicerato-quinasa",
+      "entidad": "adp",
+      "texto": "ADP",
+      "x": 590,
+      "y": 699,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-9",
+      "reaccion": "fosfoglicerato-quinasa",
+      "entidad": "atp",
+      "texto": "ATP",
+      "x": 604,
+      "y": 699,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-10",
+      "reaccion": "enolasa",
+      "entidad": "agua",
+      "texto": "H₂O",
+      "x": 689,
+      "y": 697,
+      "color": "general"
+    },
+    {
+      "id": "anotacion-11",
+      "reaccion": "piruvato-quinasa",
+      "entidad": "adp",
+      "texto": "ADP",
+      "x": 719,
+      "y": 717,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-12",
+      "reaccion": "piruvato-quinasa",
+      "entidad": "atp",
+      "texto": "ATP",
+      "x": 729,
+      "y": 717,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-13",
+      "reaccion": "lactato-deshidrogenasa",
+      "entidad": "nad",
+      "texto": "NAD⁺",
+      "x": 765,
+      "y": 764,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-14",
+      "reaccion": "lactato-deshidrogenasa",
+      "entidad": "nadh",
+      "texto": "NADH+H⁺",
+      "x": 773,
+      "y": 776,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-15",
+      "reaccion": "citrato-sintasa",
+      "entidad": "coa",
+      "texto": "CoA-SH",
+      "x": 938,
+      "y": 725,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-16",
+      "reaccion": "citrato-sintasa",
+      "entidad": "agua",
+      "texto": "H₂O",
+      "x": 943,
+      "y": 706,
+      "color": "general"
+    },
+    {
+      "id": "anotacion-19",
+      "reaccion": "succinil-coa-sintetasa",
+      "entidad": "gtp",
+      "texto": "GTP",
+      "x": 1087,
+      "y": 627,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-20",
+      "reaccion": "succinil-coa-sintetasa",
+      "entidad": "gdp",
+      "texto": "GDP",
+      "x": 1093,
+      "y": 634,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-21",
+      "reaccion": "succinato-deshidrogenasa",
+      "entidad": "ubiquinona",
+      "texto": "UBIQUINONE",
+      "x": 1043,
+      "y": 635,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-22",
+      "reaccion": "succinato-deshidrogenasa",
+      "entidad": "ubiquinol",
+      "texto": "UBIQUINOL",
+      "x": 1060,
+      "y": 641,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-23",
+      "reaccion": "fumarasa",
+      "entidad": "agua",
+      "texto": "H₂O",
+      "x": 1010,
+      "y": 628,
+      "color": "general"
+    },
+    {
+      "id": "anotacion-24",
+      "reaccion": "malato-deshidrogenasa",
+      "entidad": "nad",
+      "texto": "NAD⁺",
+      "x": 996,
+      "y": 648,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-25",
+      "reaccion": "malato-deshidrogenasa",
+      "entidad": "nadh",
+      "texto": "NADH+H⁺",
+      "x": 991,
+      "y": 660,
+      "color": "microbios"
+    },
+    {
+      "id": "anotacion-26",
+      "reaccion": "isocitrato-deshidrogenasa",
+      "entidad": "dioxido-de-carbono",
+      "texto": "CO₂",
+      "x": 1083,
+      "y": 829,
+      "color": "general"
     }
   ]
 }

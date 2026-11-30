@@ -3,22 +3,27 @@
   (wheel)="rueda($event)" (pointerdown)="iniciar($event)" (pointermove)="mover($event)"
   (pointerup)="terminar($event)" (pointercancel)="terminar($event)" (pointerleave)="salir($event)"
   (click)="elegir($event, null)" (dblclick)="reencuadrar($event)" (keydown)="teclado($event)">
-  <image [attr.href]="atlas().mapa.lamina.vista" x="0" y="0" [attr.width]="atlas().mapa.ancho"
-    [attr.height]="atlas().mapa.alto" preserveAspectRatio="none"
-    (load)="estadoImagen.set('lista')" (error)="mostrarDetalle.set(true)" aria-hidden="true"/>
-  @if (mostrarDetalle()) {
-    <image [attr.href]="atlas().mapa.lamina.detalle" x="0" y="0" [attr.width]="atlas().mapa.ancho"
-      [attr.height]="atlas().mapa.alto" preserveAspectRatio="none"
-      (load)="estadoImagen.set('lista')" (error)="estadoImagen() !== 'lista' && estadoImagen.set('error')" aria-hidden="true"/>
-  }
-  @if (zona(); as id) {
-    @for (region of atlas().mapa.zonas; track region.id) {
-      @if (region.id === id) {
-        <rect class="seleccion-zona" [attr.x]="region.x" [attr.y]="region.y"
-          [attr.width]="region.ancho" [attr.height]="region.alto"/>
-      }
+  <defs>
+    <marker id="flecha-lamina" viewBox="0 0 10 10" refX="9" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10L2 5Z" fill="context-stroke"/>
+    </marker>
+  </defs>
+
+  @for (region of atlas().mapa.zonas; track region.id) {
+    @if (zona() === region.id) {
+      <rect class="seleccion-zona" [attr.x]="region.x" [attr.y]="region.y"
+        [attr.width]="region.ancho" [attr.height]="region.alto"/>
     }
+    <g class="rotulo-ruta punto-mapa" role="button" tabindex="0"
+      [attr.aria-label]="locale().atlas.rutas[region.id].nombre"
+      (click)="elegir($event, {clase:'rutas', id:region.id})"
+      (keydown.enter)="elegir($event, {clase:'rutas', id:region.id})"
+      (keydown.space)="elegir($event, {clase:'rutas', id:region.id})">
+      <text [attr.x]="region.rotulo[0]" [attr.y]="region.rotulo[1]" text-anchor="middle">{{ locale().atlas.rutas[region.id].nombre }}</text>
+    </g>
   }
+
   @for (arista of atlas().mapa.aristas; track arista.id) {
     <g role="button" tabindex="0" class="arista-lamina punto-mapa"
       [attr.aria-label]="locale().atlas.relaciones[arista.id].nombre"
@@ -28,11 +33,37 @@
       (keydown.space)="elegir($event, {clase:'relaciones', id:arista.id})">
       @for (segmento of arista.segmentos; track segmento.d) {
         <path class="impacto" [attr.d]="segmento.d"/>
-        <path class="realce" [attr.d]="segmento.d"/>
+        <path [class]="'trazo-mapa ' + segmento.color" [class.discontinuo]="segmento.discontinuo"
+          [attr.d]="segmento.d" [attr.marker-start]="segmento.inicio ? 'url(#flecha-lamina)' : null"
+          [attr.marker-end]="segmento.fin ? 'url(#flecha-lamina)' : null"/>
       }
+      <text class="nombre-enzima"
+        [attr.text-anchor]="arista.enzima.ancla"
+        [attr.transform]="'translate(' + arista.enzima.x + ' ' + arista.enzima.y + ') rotate(' + arista.enzima.giro + ')'">
+        @for (linea of arista.enzima.lineas; track $index) {
+          <tspan x="0" [attr.y]="$index * 3.2">{{ linea }}</tspan>
+        }
+      </text>
     </g>
   }
+
+  @for (nota of atlas().mapa.anotaciones; track nota.id) {
+    <g role="button" tabindex="0" [class]="'anotacion-quimica punto-mapa ' + nota.color"
+      [class.activo]="seleccion()?.clase === 'entidades' && seleccion()?.id === nota.entidad"
+      [class.origen]="seleccion()?.id === nota.reaccion && origenes().has(nota.entidad)"
+      [class.destino]="seleccion()?.id === nota.reaccion && destinos().has(nota.entidad)"
+      [attr.aria-label]="locale().atlas.entidades[nota.entidad].nombre"
+      (click)="elegir($event, {clase:'entidades', id:nota.entidad})"
+      (keydown.enter)="elegir($event, {clase:'entidades', id:nota.entidad})"
+      (keydown.space)="elegir($event, {clase:'entidades', id:nota.entidad})">
+      <text [attr.x]="nota.x" [attr.y]="nota.y" text-anchor="middle">{{ nota.texto }}</text>
+    </g>
+  }
+
   @for (nodo of atlas().mapa.nodos; track nodo.id) {
+    @let estructura = atlas().mapa.estructuras[nodo.entidad];
+    @let arriba = nodo.y - nodo.alto / 2;
+    @let margen = nodo.rotulos.length * 3.25 + 1;
     <g role="button" tabindex="0" class="nodo-lamina punto-mapa"
       [attr.aria-label]="locale().atlas.entidades[nodo.entidad].nombre"
       [class.activo]="nodoActivo(nodo)" [class.origen]="origenes().has(nodo.entidad)"
@@ -41,11 +72,23 @@
       (keydown.enter)="elegir($event, {clase:'entidades', id:nodo.entidad})"
       (keydown.space)="elegir($event, {clase:'entidades', id:nodo.entidad})">
       <title>{{ locale().atlas.entidades[nodo.entidad].nombre }}</title>
-      <rect class="molecula-lamina" [attr.x]="nodo.x - nodo.ancho / 2" [attr.y]="nodo.y - nodo.alto / 2"
-        [attr.width]="nodo.ancho" [attr.height]="nodo.alto"/>
+      <rect class="molecula-lamina" [attr.x]="nodo.x - nodo.ancho / 2" [attr.y]="arriba - 1"
+        [attr.width]="nodo.ancho" [attr.height]="nodo.alto + 2"/>
+      <text class="nombre-molecula" text-anchor="middle">
+        @for (linea of nodo.rotulos; track $index) {
+          <tspan [attr.x]="nodo.x" [attr.y]="arriba + 2 + $index * 3.25">{{ linea }}</tspan>
+        }
+      </text>
+      <svg class="estructura-molecula" [attr.x]="nodo.x - nodo.ancho / 2" [attr.y]="arriba + margen"
+        [attr.width]="nodo.ancho" [attr.height]="nodo.alto - margen" viewBox="0 0 80 98" overflow="visible" aria-hidden="true">
+        @for (enlace of estructura.enlaces; track $index) {
+          <path class="enlace-molecular" [class.enlace-grueso]="enlace.grueso" [attr.d]="enlace.d"/>
+        }
+        @for (grupo of estructura.grupos; track $index) {
+          <text class="grupo-molecular" [attr.x]="grupo.x" [attr.y]="grupo.y"
+            [attr.text-anchor]="grupo.ancla">{{ grupo.texto }}</text>
+        }
+      </svg>
     </g>
   }
 </svg>
-@if (estadoImagen() !== 'lista') {
-  <p class="estado-lamina" role="status">{{ locale().interfaz[estadoImagen() === 'error' ? 'laminaError' : 'laminaCargando'] }}</p>
-}
