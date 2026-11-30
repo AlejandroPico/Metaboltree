@@ -1,0 +1,30 @@
+{
+  "id": "3-fosfoglicerato",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C3H7O7P",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 3,
+    "H": 7,
+    "O": 7,
+    "P": 1
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_glucolisis",
+    "reactome_piruvato"
+  ],
+  "estado": "inventario"
+}

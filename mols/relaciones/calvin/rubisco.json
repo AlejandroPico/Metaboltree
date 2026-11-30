@@ -1,0 +1,32 @@
+{
+  "id": "rubisco",
+  "ruta": "calvin",
+  "tipo": "reaccion",
+  "ec": "4.1.1.39",
+  "direccion": "directa",
+  "sustratos": [
+    {
+      "entidad": "ribulosa-15-bisfosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "dioxido-de-carbono",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "agua",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "3-fosfoglicerato",
+      "coeficiente": 2
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "glucosa",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C6H12O6",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 6,
+    "H": 12,
+    "O": 6
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_glucolisis",
+    "reactome_piruvato"
+  ],
+  "estado": "inventario"
+}

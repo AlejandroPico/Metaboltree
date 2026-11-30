@@ -1,0 +1,8 @@
+{
+  "id": "krebs",
+  "color": "terracota",
+  "fuentes": [
+    "reactome_krebs"
+  ],
+  "alcance": "seleccion"
+}

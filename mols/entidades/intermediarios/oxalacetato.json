@@ -1,0 +1,28 @@
+{
+  "id": "oxalacetato",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C4H4O5",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 4,
+    "H": 4,
+    "O": 5
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_krebs"
+  ],
+  "estado": "inventario"
+}

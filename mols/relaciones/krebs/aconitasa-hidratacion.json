@@ -1,0 +1,27 @@
+{
+  "id": "aconitasa-hidratacion",
+  "ruta": "krebs",
+  "tipo": "reaccion",
+  "ec": "4.2.1.3",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "cis-aconitato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "agua",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "isocitrato",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_krebs"
+  ]
+}

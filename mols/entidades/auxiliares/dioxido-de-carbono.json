@@ -1,0 +1,27 @@
+{
+  "id": "dioxido-de-carbono",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "participante-auxiliar"
+  ],
+  "formula": "CO2",
+  "convencionFormula": "especie",
+  "composicion": {
+    "C": 1,
+    "O": 2
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "rhea"
+  ],
+  "estado": "inventario"
+}

@@ -1,0 +1,264 @@
+<ng-template #sinDatos>
+  <main class="arranque">
+    <img src="favicon.svg" width="44" height="44" alt="">
+    <h1>Metaboltree</h1>
+    @if (fallo()) {
+      <p>No se ha podido cargar el atlas.</p>
+      <button class="accion" (click)="cargar()">Reintentar</button>
+    } @else {
+      <p role="status">Cargando el atlas</p>
+    }
+  </main>
+</ng-template>
+
+@if (atlas(); as data) {
+  @if (locale(); as lengua) {
+    <header class="cabecera">
+      <a class="marca" href="#mapa" (click)="$event.preventDefault(); elegir(null)">
+        <img src="favicon.svg" width="42" height="42" alt="">
+        <span><strong>Metaboltree</strong><small>{{ t('subtitulo') }}</small></span>
+      </a>
+      <nav class="herramientas" [attr.aria-label]="t('atlasMetabolico')">
+        @for (item of herramientas; track item.id) {
+          <button class="icono" [title]="t(item.texto)" [attr.aria-label]="t(item.texto)"
+            [class.activo]="panel() === item.id || (item.id === 'libro' && vista() === 'enciclopedia')"
+            (click)="accion(item.id)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="iconos[item.id]"/></svg>
+          </button>
+        }
+      </nav>
+    </header>
+
+    @if (vista() === 'mapa') {
+      <main class="editor-mapa">
+        <div class="franja-mapa">
+          <h1>{{ t('vistaLamina') }}</h1>
+          <div class="franja-zonas" [attr.aria-label]="t('zonas')">
+            @for (reg of data.mapa.zonas; track reg.id) {
+              <button class="chip" [class]="'chip ' + data.rutas[reg.id].color"
+                [attr.aria-pressed]="zona() === reg.id"
+                (click)="resaltar(zona() === reg.id ? null : reg.id)">
+                <i aria-hidden="true"></i>{{ lengua.atlas.rutas[reg.id].nombre }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="superficie">
+          <mt-mapa [atlas]="data" [locale]="lengua" [seleccion]="seleccion()" [zona]="zona()" (elegido)="elegir($event)"/>
+          <div class="barra-inferior">
+            <div class="leyenda-mapa">
+              @if (seleccion()?.clase === 'relaciones') {
+                <span><i class="marca-origen"></i>{{ t('origen') }}</span>
+                <span><i class="marca-destino"></i>{{ t('destino') }}</span>
+              } @else {
+                <span class="ayuda-mapa">{{ t('ayudaMapa') }}</span>
+              }
+            </div>
+            <div class="controles-zoom">
+              <button class="icono" [attr.aria-label]="t('alejar')" [title]="t('alejar')" (click)="mapa()?.zoom(1 / 1.3)">
+                <svg viewBox="0 0 24 24"><path [attr.d]="iconos['menos']"/></svg>
+              </button>
+              <output>{{ mapa()?.porcentaje() ?? 100 }} %</output>
+              <button class="icono" [attr.aria-label]="t('acercar')" [title]="t('acercar')" (click)="mapa()?.zoom(1.3)">
+                <svg viewBox="0 0 24 24"><path [attr.d]="iconos['mas']"/></svg>
+              </button>
+              <button class="icono ajuste" [attr.aria-label]="t('ajustar')" [title]="t('ajustar')" (click)="mapa()?.ajustar()">
+                <svg viewBox="0 0 24 24"><path [attr.d]="iconos['punto']"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <footer class="pie-mapa">
+          <span>{{ t('cobertura') }}</span>
+          <span>{{ data.mapa.aristas.length }} {{ t('rxns') }}</span>
+        </footer>
+      </main>
+    } @else {
+      <main class="enciclopedia">
+        <aside class="indice-enc">
+          <button class="enlace-mapa" (click)="elegir(seleccion())">
+            <svg viewBox="0 0 24 24"><path [attr.d]="iconos['volver']"/></svg>{{ t('mapa') }}
+          </button>
+          <h2>{{ t('indice') }}</h2>
+          <input type="search" [placeholder]="t('filtrarAyuda')" [attr.aria-label]="t('filtrarAyuda')"
+            [value]="indice()" (input)="indice.set($any($event.target).value)">
+          <button class="portada-indice" (click)="abrirLectura(null)">{{ t('portada') }}</button>
+          @for (grupo of clases; track grupo) {
+            <details [open]="grupo !== 'relaciones' || !!indice()">
+              <summary>{{ textoGrupo(grupo) }}</summary>
+              @for (fila of articulosIndice(); track fila.clase + '/' + fila.id) {
+                @if (fila.clase === grupo) {
+                  <button class="fila-indice" [class.publicado]="tieneArticulo(fila)"
+                    [class.actual]="lectura()?.id === fila.id && lectura()?.clase === fila.clase"
+                    (click)="abrirLectura(fila)">{{ fila.meta.nombre }}</button>
+                }
+              }
+            </details>
+          }
+          @if (!articulosIndice().length) { <p>{{ t('sinResultados') }}</p> }
+        </aside>
+        <section class="lector" id="lector-mt">
+          @if (lectura(); as ref) {
+            <article>
+              <span class="sobretitulo">{{ textoClase(ref.clase) }}</span>
+              <h1>{{ articulo()?.titulo ?? nombre(ref) }}</h1>
+              @if (estaEnMapa(ref)) { <button class="accion" (click)="elegir(ref, true)">{{ t('verMapa') }}</button> }
+              @if (articulo(); as publicado) {
+                <div class="texto-articulo" [innerHTML]="publicado.html"></div>
+              } @else if (falloArticulo()) {
+                <p>{{ t('error') }}</p>
+              } @else if (tieneArticulo(ref)) {
+                <p role="status">{{ t('cargando') }}</p>
+              } @else {
+                <p>{{ t('articuloPendiente') }}</p>
+                <ng-container [ngTemplateOutlet]="datosFicha" [ngTemplateOutletContext]="{ $implicit: ref }"/>
+              }
+            </article>
+          } @else {
+            <article class="portada">
+              <span class="sobretitulo">Metaboltree</span>
+              <h1>{{ t('enciclopedia') }}</h1>
+              <p>{{ t('cobertura') }}</p>
+              <div class="coleccion-rutas">
+                @for (reg of data.mapa.zonas; track reg.id) {
+                  <button [class]="'tarjeta-ruta ' + data.rutas[reg.id].color"
+                    (click)="abrirLectura({clase: 'rutas', id: reg.id})">
+                    <strong>{{ lengua.atlas.rutas[reg.id].nombre }}</strong>
+                    <span>{{ lengua.atlas.rutas[reg.id].nota }}</span>
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </section>
+        @if (articulo(); as texto) {
+          <aside class="indice-articulo">
+            <h2>{{ t('contenido') }}</h2>
+            @for (parte of texto.indice; track parte.id) {
+              <button [style.padding-inline-start.px]="(parte.nivel - 2) * 13" (click)="saltar(parte.id)">{{ parte.texto }}</button>
+            }
+          </aside>
+        }
+      </main>
+    }
+
+    @switch (panel()) {
+      @case ('buscar') {
+        <section class="flotante buscador" [attr.aria-label]="t('buscar')">
+          <input type="search" id="buscar-atlas" [placeholder]="t('buscarAyuda')" [attr.aria-label]="t('buscarAyuda')"
+            [value]="buscar()" (input)="buscar.set($any($event.target).value)"
+            (keydown.enter)="hallazgos()[0] && elegir(hallazgos()[0], true)">
+          @for (fila of hallazgos(); track fila.clase + '/' + fila.id) {
+            <button class="resultado" (click)="elegir(fila, true)">{{ fila.meta.nombre }}<small>{{ textoClase(fila.clase) }}</small></button>
+          } @empty { <p>{{ t('sinResultados') }}</p> }
+        </section>
+      }
+      @case ('filtros') {
+        <section class="flotante" [attr.aria-label]="t('filtros')">
+          <h2>{{ t('zonas') }}</h2>
+          <button class="resultado" (click)="elegir(null); resaltar(null)">{{ t('todas') }}</button>
+          @for (reg of data.mapa.zonas; track reg.id) {
+            <button class="resultado" (click)="elegir({clase: 'rutas', id: reg.id})">{{ lengua.atlas.rutas[reg.id].nombre }}</button>
+          }
+        </section>
+      }
+      @case ('vista') {
+        <section class="flotante" [attr.aria-label]="t('vista')">
+          <h2>{{ t('vista') }}</h2>
+          <button class="resultado" (click)="elegir(seleccion()); mapa()?.ajustar()">{{ t('vistaLamina') }}</button>
+        </section>
+      }
+      @case ('acerca') {
+        <section class="flotante" [attr.aria-label]="t('acerca')">
+          <h2>Metaboltree</h2>
+          <p>{{ t('version') }} {{ data.version }}</p>
+          <p>{{ t('acercaTexto') }}</p>
+          <a href="https://github.com/AlejandroPico/Metaboltree">{{ t('repo') }}</a>
+        </section>
+      }
+    }
+
+    @if (vista() === 'mapa' ? seleccion() : null; as ref) {
+      <aside class="ficha-mapa" [attr.aria-label]="t('seleccion')">
+        <div class="ficha-cabecera">
+          <div><span class="sobretitulo">{{ textoClase(ref.clase) }}</span><h2>{{ nombre(ref) }}</h2></div>
+          <button class="icono" [title]="t('cerrar')" [attr.aria-label]="t('cerrar')" (click)="elegir(null)">
+            <svg viewBox="0 0 24 24"><path [attr.d]="iconos['cerrar']"/></svg>
+          </button>
+        </div>
+        <ng-container [ngTemplateOutlet]="datosFicha" [ngTemplateOutletContext]="{ $implicit: ref }"/>
+        <button class="accion abrir-lectura" (click)="abrirLectura(ref)">{{ t('leer') }}</button>
+      </aside>
+    }
+
+    <ng-template #datosFicha let-ref>
+      @switch (ref.clase) {
+        @case ('entidades') {
+          @let entidad = data.entidades[ref.id];
+          <dl class="datos-ficha">
+            @if (entidad.formula; as formula) {
+              <dt>{{ t('formula') }}</dt><dd class="formula">{{ formulaVisible(formula) }}</dd>
+            }
+            @if (entidad.composicion; as composicion) {
+              <dt>{{ t('composicion') }}</dt>
+              <dd>@for (atomo of entradas(composicion); track atomo[0]) { <span class="atomo">{{ atomo[0] }} × {{ atomo[1] }}</span> }</dd>
+            }
+            @for (par of entradas(entidad.identificadores); track par[0]) {
+              <dt>{{ par[0] }}</dt><dd>{{ par[1] }}</dd>
+            }
+            @if (entidad.estructura.smiles; as smiles) { <dt>SMILES</dt><dd><code>{{ smiles }}</code></dd> }
+            @if (entidad.estructura.inchi; as inchi) { <dt>InChI</dt><dd><code>{{ inchi }}</code></dd> }
+            @if (entidad.estructura.inchiKey; as key) { <dt>InChIKey</dt><dd><code>{{ key }}</code></dd> }
+            @if (entidad.estructura.atomos; as atomos) {
+              <dt>{{ t('atomos') }}</dt>
+              <dd>@for (atomo of atomos; track atomo.id) { <span class="atomo">{{ atomo.id }} · {{ atomo.elemento }}</span> }</dd>
+            }
+            @if (entidad.estructura.enlaces; as enlaces) {
+              <dt>{{ t('enlaces') }}</dt>
+              <dd>@for (enlace of enlaces; track enlace.atomos.join('-')) {
+                <span class="atomo">{{ enlace.atomos[0] }}–{{ enlace.atomos[1] }} ({{ enlace.orden }})</span>
+              }</dd>
+            }
+            @for (prop of entidad.propiedades; track prop.id) {
+              <dt>{{ campo(prop) }}</dt><dd>{{ prop.valor }} {{ prop.unidad }}</dd>
+            }
+          </dl>
+          @if (!entidad.estructura.smiles) { <p class="nota-ficha">{{ t('sinEstructura') }}</p> }
+          <h3>{{ t('visualConexiones') }}</h3>
+          @for (r of reaccionesDe(ref.id); track r.id) {
+            <button class="vinculo-ficha" (click)="irFicha({clase: 'relaciones', id: r.id})">{{ lengua.atlas.relaciones[r.id].nombre }}</button>
+          }
+        }
+        @case ('relaciones') {
+          @let reaccion = data.relaciones[ref.id];
+          <p class="nota-ficha">{{ t(reaccion.direccion) }} @if (reaccion.ec) { · {{ t('ec') }} {{ reaccion.ec }} }</p>
+          <h3 class="lista-origen">{{ t('entradas') }}</h3>
+          @for (p of reaccion.sustratos; track p.entidad) {
+            <button class="vinculo-ficha" (click)="irFicha({clase: 'entidades', id: p.entidad})">
+              <span class="coeficiente">{{ p.coeficiente }}</span>{{ nombreEntidad(p.entidad) }}
+            </button>
+          }
+          <h3 class="lista-destino">{{ t('salidas') }}</h3>
+          @for (p of reaccion.productos; track p.entidad) {
+            <button class="vinculo-ficha" (click)="irFicha({clase: 'entidades', id: p.entidad})">
+              <span class="coeficiente">{{ p.coeficiente }}</span>{{ nombreEntidad(p.entidad) }}
+            </button>
+          }
+          <p class="nota-ficha">{{ t('organizacion') }}</p>
+        }
+        @case ('rutas') {
+          <p>{{ lengua.atlas.rutas[ref.id].nota }}</p>
+          @for (id of entidadesDeRuta(ref.id); track id) {
+            <button class="vinculo-ficha" (click)="irFicha({clase: 'entidades', id})">{{ nombreEntidad(id) }}</button>
+          }
+        }
+      }
+      <h3>{{ t('fuentes') }}</h3>
+      @for (fuente of referencias(ref); track fuente.url) {
+        <a class="vinculo-ficha" [href]="fuente.url" target="_blank" rel="noopener">{{ fuente.nombre }}</a>
+      }
+    </ng-template>
+  }
+} @else {
+  <ng-container [ngTemplateOutlet]="sinDatos"/>
+}

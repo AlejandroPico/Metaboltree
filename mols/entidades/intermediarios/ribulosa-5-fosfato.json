@@ -1,0 +1,30 @@
+{
+  "id": "ribulosa-5-fosfato",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C5H11O8P",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 5,
+    "H": 11,
+    "O": 8,
+    "P": 1
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ],
+  "estado": "inventario"
+}

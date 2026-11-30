@@ -1,0 +1,31 @@
+{
+  "id": "acetil-coa",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C23H38N7O17P3S",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 23,
+    "H": 38,
+    "N": 7,
+    "O": 17,
+    "P": 3,
+    "S": 1
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_krebs"
+  ],
+  "estado": "inventario"
+}

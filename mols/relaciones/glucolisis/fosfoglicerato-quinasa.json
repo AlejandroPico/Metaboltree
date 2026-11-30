@@ -1,0 +1,31 @@
+{
+  "id": "fosfoglicerato-quinasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "2.7.2.3",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "13-bisfosfoglicerato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "adp",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "3-fosfoglicerato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "atp",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

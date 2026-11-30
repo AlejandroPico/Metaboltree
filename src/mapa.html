@@ -1,0 +1,63 @@
+<svg #svg class="plano-mapa" [attr.viewBox]="viewBox()" role="group" [attr.aria-label]="locale().interfaz['atlasMetabolico']"
+  (wheel)="rueda($event)" (pointerdown)="iniciar($event)" (pointermove)="mover($event)"
+  (pointerup)="terminar($event)" (pointercancel)="terminar($event)" (pointerleave)="salir($event)"
+  (click)="elegir($event, null)">
+  <defs>
+    <pattern id="reticula" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="0.7" class="punto-reticula"/>
+    </pattern>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10 2.5 5Z" fill="context-stroke"/>
+    </marker>
+  </defs>
+  <rect class="papel" x="-16000" y="-16000" width="32000" height="32000" />
+  <rect x="-16000" y="-16000" width="32000" height="32000" fill="url(#reticula)" />
+  @for (region of atlas().mapa.zonas; track region.id) {
+    <g [class]="'zona ' + atlas().rutas[region.id].color" [class.atenuada]="filtrada(region.id)"
+      [class.zona-elegida]="zona() === region.id">
+      <rect class="fondo-zona" [attr.x]="region.x" [attr.y]="region.y" [attr.width]="region.ancho" [attr.height]="region.alto"/>
+      <g role="button" tabindex="0" class="zona-titulo"
+        [attr.aria-label]="locale().atlas.rutas[region.id].nombre"
+        (click)="elegir($event, {clase: 'rutas', id: region.id})"
+        (keydown.enter)="elegir($event, {clase: 'rutas', id: region.id})"
+        (keydown.space)="elegir($event, {clase: 'rutas', id: region.id})">
+        <text [attr.x]="region.notaX" [attr.y]="region.notaY">{{ locale().atlas.rutas[region.id].nombre }}</text>
+        <text class="nota-zona" [attr.x]="region.notaX" [attr.y]="region.notaY + 17">{{ locale().atlas.rutas[region.id].nota }}</text>
+      </g>
+    </g>
+  }
+  @for (arista of atlas().mapa.aristas; track arista.id) {
+    @let datos = atlas().relaciones[arista.id];
+    <g role="button" tabindex="0" [attr.aria-label]="locale().atlas.relaciones[arista.id].nombre"
+      [class]="'arista ' + atlas().rutas[arista.ruta].color"
+      [class.activa]="aristaActiva(arista)" [class.atenuada]="filtrada(arista.ruta) && !aristaActiva(arista)"
+      [class.agrupada]="datos.direccion === 'agrupada'"
+      (click)="elegir($event, {clase: 'relaciones', id: arista.id})" (keydown.enter)="elegir($event, {clase: 'relaciones', id: arista.id})" (keydown.space)="elegir($event, {clase: 'relaciones', id: arista.id})">
+      @for (segmento of arista.segmentos; track segmento.d) {
+        <path class="impacto" [attr.d]="segmento.d"/>
+        <path class="trazo" [attr.d]="segmento.d" [attr.marker-end]="segmento.fin ? 'url(#punta)' : null"
+          [attr.marker-start]="segmento.fin && datos.direccion === 'reversible' ? 'url(#punta)' : null"/>
+      }
+      <text class="etiqueta-reaccion" [attr.x]="arista.etiqueta[0]" [attr.y]="arista.etiqueta[1]">
+        {{ locale().atlas.relaciones[arista.id].etiqueta }}
+      </text>
+      @if (arista.nota) {
+        <text class="cofactor-mapa" [attr.x]="arista.etiqueta[0] + 2" [attr.y]="arista.etiqueta[1] + 23">{{ arista.nota }}</text>
+      }
+    </g>
+  }
+  @for (nodo of atlas().mapa.nodos; track nodo.id) {
+    <g role="button" tabindex="0" [attr.aria-label]="locale().atlas.entidades[nodo.entidad].nombre"
+      [class]="'nodo ' + atlas().rutas[nodo.ruta].color"
+      [class.activo]="nodoActivo(nodo)" [class.origen]="origenes().has(nodo.entidad)"
+      [class.destino]="destinos().has(nodo.entidad)"
+      [class.atenuada]="filtrada(nodo.ruta) && !nodoActivo(nodo) && !origenes().has(nodo.entidad) && !destinos().has(nodo.entidad)"
+      [attr.transform]="'translate(' + nodo.x + ' ' + nodo.y + ')'"
+      (click)="elegir($event, {clase: 'entidades', id: nodo.entidad})" (keydown.enter)="elegir($event, {clase: 'entidades', id: nodo.entidad})" (keydown.space)="elegir($event, {clase: 'entidades', id: nodo.entidad})">
+      <title>{{ locale().atlas.entidades[nodo.entidad].nombre }}</title>
+      <rect class="rect-nodo" [attr.x]="-nodo.ancho / 2" y="-14" [attr.width]="nodo.ancho" height="28"/>
+      <rect class="tipo-nodo" [attr.x]="-nodo.ancho / 2" y="-14" width="3" height="28"/>
+      <text y="1" dominant-baseline="middle" text-anchor="middle">{{ locale().atlas.entidades[nodo.entidad].etiqueta }}</text>
+    </g>
+  }
+</svg>

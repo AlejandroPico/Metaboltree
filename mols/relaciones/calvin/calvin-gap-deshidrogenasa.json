@@ -1,0 +1,40 @@
+{
+  "id": "calvin-gap-deshidrogenasa",
+  "ruta": "calvin",
+  "tipo": "reaccion",
+  "ec": "1.2.1.13",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "13-bisfosfoglicerato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadph",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "proton",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "gliceraldehido-3-fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadp",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ]
+}

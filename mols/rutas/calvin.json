@@ -1,0 +1,9 @@
+{
+  "id": "calvin",
+  "color": "verde",
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ],
+  "alcance": "agregado"
+}

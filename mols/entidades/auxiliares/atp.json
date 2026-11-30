@@ -1,0 +1,30 @@
+{
+  "id": "atp",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "participante-auxiliar"
+  ],
+  "formula": "C10H16N5O13P3",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 10,
+    "H": 16,
+    "N": 5,
+    "O": 13,
+    "P": 3
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "rhea"
+  ],
+  "estado": "inventario"
+}

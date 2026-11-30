@@ -1,0 +1,35 @@
+{
+  "id": "lactato-deshidrogenasa",
+  "ruta": "piruvato",
+  "tipo": "reaccion",
+  "ec": "1.1.1.27",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "piruvato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadh",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "proton",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "lactato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nad",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_piruvato"
+  ]
+}

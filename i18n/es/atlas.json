@@ -1,0 +1,410 @@
+{
+  "entidades": {
+    "glucosa": {
+      "nombre": "D-glucosa",
+      "etiqueta": "Glucosa",
+      "alias": [
+        "Dextrosa"
+      ]
+    },
+    "glucosa-6-fosfato": {
+      "nombre": "D-glucosa 6-fosfato",
+      "etiqueta": "Glucosa 6-P",
+      "alias": [
+        "G6P"
+      ]
+    },
+    "fructosa-6-fosfato": {
+      "nombre": "D-fructosa 6-fosfato",
+      "etiqueta": "Fructosa 6-P",
+      "alias": [
+        "F6P"
+      ]
+    },
+    "fructosa-16-bisfosfato": {
+      "nombre": "D-fructosa 1,6-bisfosfato",
+      "etiqueta": "Fructosa 1,6-BP",
+      "alias": [
+        "F1,6BP"
+      ]
+    },
+    "gliceraldehido-3-fosfato": {
+      "nombre": "D-gliceraldehído 3-fosfato",
+      "etiqueta": "Gliceraldehído 3-P",
+      "alias": [
+        "G3P",
+        "GAP"
+      ]
+    },
+    "dihidroxiacetona-fosfato": {
+      "nombre": "Fosfato de dihidroxiacetona",
+      "etiqueta": "Dihidroxiacetona-P",
+      "alias": [
+        "DHAP"
+      ]
+    },
+    "13-bisfosfoglicerato": {
+      "nombre": "1,3-bisfosfoglicerato",
+      "etiqueta": "1,3-bisfosfoglicerato",
+      "alias": [
+        "1,3-BPG"
+      ]
+    },
+    "3-fosfoglicerato": {
+      "nombre": "3-fosfo-D-glicerato",
+      "etiqueta": "3-fosfoglicerato",
+      "alias": [
+        "3-PGA",
+        "3PG"
+      ]
+    },
+    "2-fosfoglicerato": {
+      "nombre": "2-fosfo-D-glicerato",
+      "etiqueta": "2-fosfoglicerato",
+      "alias": [
+        "2PG"
+      ]
+    },
+    "fosfoenolpiruvato": {
+      "nombre": "Fosfoenolpiruvato",
+      "etiqueta": "Fosfoenolpiruvato",
+      "alias": [
+        "PEP"
+      ]
+    },
+    "piruvato": {
+      "nombre": "Piruvato",
+      "etiqueta": "Piruvato",
+      "alias": [
+        "Ácido pirúvico"
+      ]
+    },
+    "lactato": {
+      "nombre": "L-lactato",
+      "etiqueta": "Lactato",
+      "alias": [
+        "Ácido láctico"
+      ]
+    },
+    "acetil-coa": {
+      "nombre": "Acetilcoenzima A",
+      "etiqueta": "Acetil-CoA",
+      "alias": [
+        "Acetil-CoA"
+      ]
+    },
+    "oxalacetato": {
+      "nombre": "Oxalacetato",
+      "etiqueta": "Oxalacetato",
+      "alias": [
+        "Ácido oxaloacético"
+      ]
+    },
+    "citrato": {
+      "nombre": "Citrato",
+      "etiqueta": "Citrato",
+      "alias": [
+        "Ácido cítrico"
+      ]
+    },
+    "cis-aconitato": {
+      "nombre": "cis-Aconitato",
+      "etiqueta": "cis-Aconitato",
+      "alias": [
+        "Ácido cis-aconítico"
+      ]
+    },
+    "isocitrato": {
+      "nombre": "D-isocitrato",
+      "etiqueta": "Isocitrato",
+      "alias": [
+        "Ácido isocítrico"
+      ]
+    },
+    "2-oxoglutarato": {
+      "nombre": "2-oxoglutarato",
+      "etiqueta": "2-oxoglutarato",
+      "alias": [
+        "Alfa-cetoglutarato",
+        "2-OG"
+      ]
+    },
+    "succinil-coa": {
+      "nombre": "Succinilcoenzima A",
+      "etiqueta": "Succinil-CoA",
+      "alias": [
+        "Succinil-CoA"
+      ]
+    },
+    "succinato": {
+      "nombre": "Succinato",
+      "etiqueta": "Succinato",
+      "alias": [
+        "Ácido succínico"
+      ]
+    },
+    "fumarato": {
+      "nombre": "Fumarato",
+      "etiqueta": "Fumarato",
+      "alias": [
+        "Ácido fumárico"
+      ]
+    },
+    "malato": {
+      "nombre": "L-malato",
+      "etiqueta": "Malato",
+      "alias": [
+        "Ácido L-málico"
+      ]
+    },
+    "ribulosa-15-bisfosfato": {
+      "nombre": "D-ribulosa 1,5-bisfosfato",
+      "etiqueta": "Ribulosa 1,5-BP",
+      "alias": [
+        "RuBP"
+      ]
+    },
+    "ribulosa-5-fosfato": {
+      "nombre": "D-ribulosa 5-fosfato",
+      "etiqueta": "Ribulosa 5-P",
+      "alias": [
+        "Ru5P"
+      ]
+    },
+    "atp": {
+      "nombre": "Adenosín trifosfato",
+      "etiqueta": "ATP",
+      "alias": [
+        "ATP"
+      ]
+    },
+    "adp": {
+      "nombre": "Adenosín difosfato",
+      "etiqueta": "ADP",
+      "alias": [
+        "ADP"
+      ]
+    },
+    "gtp": {
+      "nombre": "Guanosín trifosfato",
+      "etiqueta": "GTP",
+      "alias": [
+        "GTP"
+      ]
+    },
+    "gdp": {
+      "nombre": "Guanosín difosfato",
+      "etiqueta": "GDP",
+      "alias": [
+        "GDP"
+      ]
+    },
+    "fosfato": {
+      "nombre": "Fosfato inorgánico",
+      "etiqueta": "Pi",
+      "alias": [
+        "Pi",
+        "Ortofosfato"
+      ]
+    },
+    "agua": {
+      "nombre": "Agua",
+      "etiqueta": "Agua",
+      "alias": [
+        "Oxidano"
+      ]
+    },
+    "dioxido-de-carbono": {
+      "nombre": "Dióxido de carbono",
+      "etiqueta": "CO₂",
+      "alias": [
+        "CO2",
+        "Anhídrido carbónico"
+      ]
+    },
+    "proton": {
+      "nombre": "Protón",
+      "etiqueta": "H⁺",
+      "alias": [
+        "H+"
+      ]
+    },
+    "nad": {
+      "nombre": "Nicotinamida adenina dinucleótido (oxidado)",
+      "etiqueta": "NAD⁺",
+      "alias": [
+        "NAD",
+        "NAD+"
+      ]
+    },
+    "nadh": {
+      "nombre": "Nicotinamida adenina dinucleótido (reducido)",
+      "etiqueta": "NADH",
+      "alias": [
+        "NADH"
+      ]
+    },
+    "nadp": {
+      "nombre": "Nicotinamida adenina dinucleótido fosfato (oxidado)",
+      "etiqueta": "NADP⁺",
+      "alias": [
+        "NADP",
+        "NADP+"
+      ]
+    },
+    "nadph": {
+      "nombre": "Nicotinamida adenina dinucleótido fosfato (reducido)",
+      "etiqueta": "NADPH",
+      "alias": [
+        "NADPH"
+      ]
+    },
+    "coa": {
+      "nombre": "Coenzima A",
+      "etiqueta": "CoA-SH",
+      "alias": [
+        "CoA"
+      ]
+    },
+    "ubiquinona": {
+      "nombre": "Ubiquinona",
+      "etiqueta": "Q",
+      "alias": [
+        "Coenzima Q",
+        "Ubiquinona"
+      ]
+    },
+    "ubiquinol": {
+      "nombre": "Ubiquinol",
+      "etiqueta": "QH₂",
+      "alias": [
+        "Coenzima Q reducida",
+        "QH2"
+      ]
+    }
+  },
+  "relaciones": {
+    "hexoquinasa": {
+      "nombre": "Hexoquinasa",
+      "etiqueta": "HK"
+    },
+    "fosfoglucosa-isomerasa": {
+      "nombre": "Fosfoglucosa isomerasa",
+      "etiqueta": "PGI"
+    },
+    "fosfofructoquinasa": {
+      "nombre": "Fosfofructoquinasa 1",
+      "etiqueta": "PFK-1"
+    },
+    "aldolasa": {
+      "nombre": "Fructosa-bisfosfato aldolasa",
+      "etiqueta": "ALD"
+    },
+    "triosa-fosfato-isomerasa": {
+      "nombre": "Triosa-fosfato isomerasa",
+      "etiqueta": "TPI"
+    },
+    "gap-deshidrogenasa": {
+      "nombre": "Gliceraldehído 3-fosfato deshidrogenasa",
+      "etiqueta": "GAPDH"
+    },
+    "fosfoglicerato-quinasa": {
+      "nombre": "Fosfoglicerato quinasa",
+      "etiqueta": "PGK"
+    },
+    "fosfoglicerato-mutasa": {
+      "nombre": "Fosfoglicerato mutasa",
+      "etiqueta": "PGM"
+    },
+    "enolasa": {
+      "nombre": "Enolasa",
+      "etiqueta": "ENO"
+    },
+    "piruvato-quinasa": {
+      "nombre": "Piruvato quinasa",
+      "etiqueta": "PK"
+    },
+    "piruvato-deshidrogenasa": {
+      "nombre": "Complejo piruvato deshidrogenasa",
+      "etiqueta": "PDH"
+    },
+    "lactato-deshidrogenasa": {
+      "nombre": "L-lactato deshidrogenasa",
+      "etiqueta": "LDH"
+    },
+    "citrato-sintasa": {
+      "nombre": "Citrato sintasa",
+      "etiqueta": "CS"
+    },
+    "aconitasa-deshidratacion": {
+      "nombre": "Aconitasa · deshidratación",
+      "etiqueta": "ACO"
+    },
+    "aconitasa-hidratacion": {
+      "nombre": "Aconitasa · hidratación",
+      "etiqueta": "ACO"
+    },
+    "isocitrato-deshidrogenasa": {
+      "nombre": "Isocitrato deshidrogenasa dependiente de NAD⁺",
+      "etiqueta": "IDH"
+    },
+    "oxoglutarato-deshidrogenasa": {
+      "nombre": "Complejo 2-oxoglutarato deshidrogenasa",
+      "etiqueta": "OGDH"
+    },
+    "succinil-coa-sintetasa": {
+      "nombre": "Succinil-CoA sintetasa · variante GDP",
+      "etiqueta": "SCS"
+    },
+    "succinato-deshidrogenasa": {
+      "nombre": "Succinato deshidrogenasa · complejo II",
+      "etiqueta": "SDH"
+    },
+    "fumarasa": {
+      "nombre": "Fumarasa",
+      "etiqueta": "FH"
+    },
+    "malato-deshidrogenasa": {
+      "nombre": "Malato deshidrogenasa",
+      "etiqueta": "MDH"
+    },
+    "rubisco": {
+      "nombre": "RuBisCO · carboxilación",
+      "etiqueta": "RuBisCO"
+    },
+    "calvin-fosfoglicerato-quinasa": {
+      "nombre": "Fosfoglicerato quinasa · fijación",
+      "etiqueta": "PGK"
+    },
+    "calvin-gap-deshidrogenasa": {
+      "nombre": "Gliceraldehído 3-fosfato deshidrogenasa (NADP)",
+      "etiqueta": "GAPDH"
+    },
+    "regeneracion-pentosas": {
+      "nombre": "Regeneración de pentosas · proceso agrupado",
+      "etiqueta": "REGEN"
+    },
+    "fosforribuloquinasa": {
+      "nombre": "Fosforribuloquinasa",
+      "etiqueta": "PRK"
+    }
+  },
+  "rutas": {
+    "glucolisis": {
+      "nombre": "Glucólisis",
+      "nota": "Citosol · degradación de glucosa"
+    },
+    "piruvato": {
+      "nombre": "Metabolismo del piruvato",
+      "nota": "Conexión con la respiración y el lactato"
+    },
+    "krebs": {
+      "nombre": "Ciclo de Krebs",
+      "nota": "Ciclo del ácido cítrico · respiración aerobia"
+    },
+    "calvin": {
+      "nombre": "Ciclo de Calvin",
+      "nota": "Fijación fotosintética del carbono"
+    }
+  }
+}

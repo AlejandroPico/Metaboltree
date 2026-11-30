@@ -1,0 +1,27 @@
+{
+  "id": "aldolasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "4.1.2.13",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "fructosa-16-bisfosfato",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "gliceraldehido-3-fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "dihidroxiacetona-fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

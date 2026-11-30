@@ -1,0 +1,35 @@
+{
+  "id": "malato-deshidrogenasa",
+  "ruta": "krebs",
+  "tipo": "reaccion",
+  "ec": "1.1.1.37",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "malato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nad",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "oxalacetato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadh",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "proton",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_krebs"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "aconitasa-deshidratacion",
+  "ruta": "krebs",
+  "tipo": "reaccion",
+  "ec": "4.2.1.3",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "citrato",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "cis-aconitato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "agua",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_krebs"
+  ]
+}

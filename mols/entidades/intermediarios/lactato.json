@@ -1,0 +1,29 @@
+{
+  "id": "lactato",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C3H6O3",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 3,
+    "H": 6,
+    "O": 3
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_glucolisis",
+    "reactome_piruvato"
+  ],
+  "estado": "inventario"
+}

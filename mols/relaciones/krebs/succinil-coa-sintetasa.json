@@ -1,0 +1,39 @@
+{
+  "id": "succinil-coa-sintetasa",
+  "ruta": "krebs",
+  "tipo": "reaccion",
+  "ec": "6.2.1.4",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "succinil-coa",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "gdp",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "succinato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "gtp",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "coa",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_krebs"
+  ]
+}

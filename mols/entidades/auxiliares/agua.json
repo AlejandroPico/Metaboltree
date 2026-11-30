@@ -1,0 +1,71 @@
+{
+  "id": "agua",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "participante-auxiliar"
+  ],
+  "formula": "H2O",
+  "convencionFormula": "especie",
+  "composicion": {
+    "H": 2,
+    "O": 1
+  },
+  "estructura": {
+    "smiles": "O",
+    "smilesConectividad": "O",
+    "inchi": "InChI=1S/H2O/h1H2",
+    "inchiKey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+    "atomos": [
+      {
+        "id": 1,
+        "elemento": "O"
+      },
+      {
+        "id": 2,
+        "elemento": "H"
+      },
+      {
+        "id": 3,
+        "elemento": "H"
+      }
+    ],
+    "enlaces": [
+      {
+        "atomos": [
+          1,
+          2
+        ],
+        "orden": 1
+      },
+      {
+        "atomos": [
+          1,
+          3
+        ],
+        "orden": 1
+      }
+    ]
+  },
+  "identificadores": {
+    "pubchem": 962,
+    "chebi": 15377
+  },
+  "propiedades": [
+    {
+      "id": "masa-molar",
+      "valor": 18.015,
+      "unidad": "g/mol",
+      "tipo": "calculada",
+      "fuente": "pubchem_agua"
+    },
+    {
+      "id": "nombre-iupac",
+      "valor": "oxidane",
+      "fuente": "pubchem_agua"
+    }
+  ],
+  "fuentes": [
+    "pubchem_agua"
+  ],
+  "estado": "estructura-verificada"
+}

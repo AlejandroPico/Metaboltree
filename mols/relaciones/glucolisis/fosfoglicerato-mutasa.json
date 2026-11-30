@@ -1,0 +1,23 @@
+{
+  "id": "fosfoglicerato-mutasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "5.4.2.11",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "3-fosfoglicerato",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "2-fosfoglicerato",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

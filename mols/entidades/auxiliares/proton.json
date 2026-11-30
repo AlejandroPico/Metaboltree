@@ -1,0 +1,26 @@
+{
+  "id": "proton",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "participante-auxiliar"
+  ],
+  "formula": "H+",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "H": 1
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "rhea"
+  ],
+  "estado": "inventario"
+}

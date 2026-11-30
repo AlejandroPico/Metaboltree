@@ -1,0 +1,35 @@
+{
+  "id": "fosfofructoquinasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "2.7.1.11",
+  "direccion": "directa",
+  "sustratos": [
+    {
+      "entidad": "fructosa-6-fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "atp",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "fructosa-16-bisfosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "adp",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "proton",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

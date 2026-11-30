@@ -1,0 +1,39 @@
+{
+  "id": "piruvato-deshidrogenasa",
+  "ruta": "piruvato",
+  "tipo": "reaccion",
+  "ec": null,
+  "direccion": "directa",
+  "sustratos": [
+    {
+      "entidad": "piruvato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "coa",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nad",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "acetil-coa",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "dioxido-de-carbono",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadh",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_piruvato"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "succinato-deshidrogenasa",
+  "ruta": "krebs",
+  "tipo": "reaccion",
+  "ec": "1.3.5.1",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "succinato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "ubiquinona",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "fumarato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "ubiquinol",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_krebs"
+  ]
+}

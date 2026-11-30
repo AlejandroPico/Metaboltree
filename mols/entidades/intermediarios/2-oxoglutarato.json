@@ -1,0 +1,28 @@
+{
+  "id": "2-oxoglutarato",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C5H6O5",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 5,
+    "H": 6,
+    "O": 5
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "reactome_krebs"
+  ],
+  "estado": "inventario"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "nadh",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "participante-auxiliar"
+  ],
+  "formula": null,
+  "convencionFormula": null,
+  "composicion": null,
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "rhea"
+  ],
+  "estado": "inventario"
+}

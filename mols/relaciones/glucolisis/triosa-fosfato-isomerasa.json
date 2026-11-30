@@ -1,0 +1,23 @@
+{
+  "id": "triosa-fosfato-isomerasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "5.3.1.1",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "dihidroxiacetona-fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "gliceraldehido-3-fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

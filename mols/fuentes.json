@@ -1,0 +1,47 @@
+{
+  "reactome_glucolisis": {
+    "nombre": "Reactome · Glucólisis",
+    "url": "https://reactome.org/content/detail/R-HSA-70171",
+    "consulta": "2026-11-30"
+  },
+  "reactome_krebs": {
+    "nombre": "Reactome · Ciclo del ácido cítrico",
+    "url": "https://reactome.org/content/detail/R-HSA-71403",
+    "consulta": "2026-11-30"
+  },
+  "reactome_piruvato": {
+    "nombre": "Reactome · Metabolismo del piruvato",
+    "url": "https://reactome.org/content/detail/R-HSA-70268",
+    "consulta": "2026-11-30"
+  },
+  "openstax_calvin": {
+    "nombre": "OpenStax · Ciclo de Calvin",
+    "url": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules",
+    "consulta": "2026-11-30"
+  },
+  "kegg_carbono": {
+    "nombre": "KEGG · Fijación del carbono en organismos fotosintéticos",
+    "url": "https://www.kegg.jp/pathway/map00710",
+    "consulta": "2026-11-30"
+  },
+  "rhea": {
+    "nombre": "Rhea · Reacciones bioquímicas",
+    "url": "https://www.rhea-db.org/",
+    "consulta": "2026-11-30"
+  },
+  "pubchem": {
+    "nombre": "NIH / NCBI · PubChem",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+    "consulta": "2026-11-30"
+  },
+  "pubchem_agua": {
+    "nombre": "PubChem · Agua (CID 962)",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/962",
+    "consulta": "2026-11-30"
+  },
+  "lamina_roche": {
+    "nombre": "Roche · Biochemical Pathways, parte 1 (lámina reproducida en una presentación de la OPAQ)",
+    "url": "https://www.opcw.org/sites/default/files/documents/science-for-diplomats/5%20Chemical%20Action%20on%20Life%20Processes.pdf",
+    "consulta": "2026-11-30"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fosfoglucosa-isomerasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "5.3.1.9",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "glucosa-6-fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "fructosa-6-fosfato",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

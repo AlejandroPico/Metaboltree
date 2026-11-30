@@ -1,0 +1,35 @@
+{
+  "id": "hexoquinasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "2.7.1.1",
+  "direccion": "directa",
+  "sustratos": [
+    {
+      "entidad": "glucosa",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "atp",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "glucosa-6-fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "adp",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "proton",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

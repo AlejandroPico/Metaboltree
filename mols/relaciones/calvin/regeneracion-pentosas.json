@@ -1,0 +1,32 @@
+{
+  "id": "regeneracion-pentosas",
+  "ruta": "calvin",
+  "tipo": "agregado",
+  "ec": null,
+  "direccion": "agrupada",
+  "sustratos": [
+    {
+      "entidad": "gliceraldehido-3-fosfato",
+      "coeficiente": 5
+    },
+    {
+      "entidad": "agua",
+      "coeficiente": 2
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "ribulosa-5-fosfato",
+      "coeficiente": 3
+    },
+    {
+      "entidad": "fosfato",
+      "coeficiente": 2
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ]
+}

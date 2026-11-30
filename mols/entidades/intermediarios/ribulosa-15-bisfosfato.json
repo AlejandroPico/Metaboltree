@@ -1,0 +1,30 @@
+{
+  "id": "ribulosa-15-bisfosfato",
+  "tipo": "compuesto",
+  "etiquetas": [
+    "intermediario"
+  ],
+  "formula": "C5H12O11P2",
+  "convencionFormula": "forma-de-referencia",
+  "composicion": {
+    "C": 5,
+    "H": 12,
+    "O": 11,
+    "P": 2
+  },
+  "estructura": {
+    "smiles": null,
+    "smilesConectividad": null,
+    "inchi": null,
+    "inchiKey": null,
+    "atomos": null,
+    "enlaces": null
+  },
+  "identificadores": {},
+  "propiedades": [],
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ],
+  "estado": "inventario"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "oxoglutarato-deshidrogenasa",
+  "ruta": "krebs",
+  "tipo": "reaccion",
+  "ec": null,
+  "direccion": "directa",
+  "sustratos": [
+    {
+      "entidad": "2-oxoglutarato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "coa",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nad",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "succinil-coa",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "dioxido-de-carbono",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadh",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_krebs"
+  ]
+}

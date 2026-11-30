@@ -1,0 +1,32 @@
+{
+  "id": "fosforribuloquinasa",
+  "ruta": "calvin",
+  "tipo": "reaccion",
+  "ec": "2.7.1.19",
+  "direccion": "directa",
+  "sustratos": [
+    {
+      "entidad": "ribulosa-5-fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "atp",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "ribulosa-15-bisfosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "adp",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "openstax_calvin",
+    "kegg_carbono"
+  ]
+}

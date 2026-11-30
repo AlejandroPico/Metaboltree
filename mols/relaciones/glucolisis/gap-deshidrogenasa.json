@@ -1,0 +1,39 @@
+{
+  "id": "gap-deshidrogenasa",
+  "ruta": "glucolisis",
+  "tipo": "reaccion",
+  "ec": "1.2.1.12",
+  "direccion": "reversible",
+  "sustratos": [
+    {
+      "entidad": "gliceraldehido-3-fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "fosfato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nad",
+      "coeficiente": 1
+    }
+  ],
+  "productos": [
+    {
+      "entidad": "13-bisfosfoglicerato",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "nadh",
+      "coeficiente": 1
+    },
+    {
+      "entidad": "proton",
+      "coeficiente": 1
+    }
+  ],
+  "balance": "representacion-bioquimica",
+  "fuentes": [
+    "reactome_glucolisis"
+  ]
+}

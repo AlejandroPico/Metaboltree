@@ -1,0 +1,6 @@
+node_modules/
+.angular/
+dist/
+.generado/
+__pycache__/
+*.py[cod]

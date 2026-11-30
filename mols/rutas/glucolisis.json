@@ -1,0 +1,8 @@
+{
+  "id": "glucolisis",
+  "color": "azul",
+  "fuentes": [
+    "reactome_glucolisis"
+  ],
+  "alcance": "seleccion"
+}
